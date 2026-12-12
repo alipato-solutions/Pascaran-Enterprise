@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import content from '../data/content.json';
+import Icon from './Icon.astro';
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/images/food/*.jpg', { eager: true });
+const pic = (n: string) => imgs[`../assets/images/food/${n}.jpg`].default;
+---
+<section class="sec on-cream" id="umorder" aria-labelledby="order-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" id="order-title" data-split>Paano umorder</h2>
+      <p class="script" data-reveal>madali lang!</p>
+    </div>
+    <ol class="steps" data-stack>
+      {content.steps.map((s, i) => (
+        <li class={`step ${i === content.steps.length - 1 ? 'last' : ''}`}>
+          <div class="txt">
+            <span class="n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {i === 0 && <a class="btn btn-primary btn-sweep" href="#order-form">Punan ang form<Icon name="arrow" /></a>}
+          </div>
+          <div class="frame"><Image src={pic(s.img)} alt={s.alt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 48px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .step { position: sticky; top: calc(96px + var(--i, 0) * 18px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--cream-2); border: 3px solid var(--ink); border-radius: var(--radius-card); padding: clamp(24px, 3vw, 40px); transform-origin: center top; }
+  .step { transition: box-shadow .3s var(--ease); }
+  .step:hover, .step:focus-within { box-shadow: 8px 8px 0 var(--maroon); }
+  .step.last { background: var(--mustard); }
+  .n { font: 400 88px/1 var(--display); color: var(--maroon); }
+  h3 { font: 400 clamp(30px, 3vw, 42px)/1 var(--display); text-transform: uppercase; margin: 12px 0 14px; }
+  .txt p { font-size: 18px; max-width: 30em; }
+  .txt .btn { margin-top: 26px; }
+  .frame { aspect-ratio: 16 / 10; }
+  @media (max-width: 900px) {
+    .step { position: static; grid-template-columns: 1fr; gap: 24px; }
+    .n { font-size: 64px; }
+  }
+</style>

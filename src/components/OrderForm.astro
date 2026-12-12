@@ -1,0 +1,181 @@
+---
+import content from '../data/content.json';
+import { getSite } from '../lib/site';
+import Icon from './Icon.astro';
+const site = await getSite();
+const fb = site.messenger || site.facebook;
+const phone = site.phone.replace(/[^+\d]/g, '');
+---
+<section class="sec on-ink" id="order-form" data-nav-dark aria-labelledby="form-title">
+  <div class="wrap grid">
+    <div class="side">
+      <p class="script" data-reveal>Madali lang umorder</p>
+      <h2 class="h2" id="form-title" data-split>Order form</h2>
+      <p class="lead" data-reveal>Fill this in and tap send. {fb ? 'We copy your order and open our Facebook page, so you just paste it and hit send.' : 'Your phone opens a text message to us with your order already written. Just hit send.'}</p>
+
+      <div class="sample" data-reveal>
+        <p class="tag">Halimbawa ng order</p>
+        <dl>
+          {content.sampleOrder.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <p class="tot">Total: 3 kilos × ₱69 = <b>₱207</b></p>
+      </div>
+    </div>
+
+    <form class="card" data-order-form data-phone={phone} data-fb={fb} data-reveal novalidate>
+      <p class="need">Kailangan namin: <b>pangalan, contact number, ilang kilo</b> at kung <b>pick-up o delivery</b>.</p>
+      <div class="two">
+        <label><span class="lt">Pangalan <i>*</i></span><input name="name" autocomplete="name" required /></label>
+        <label><span class="lt">Contact number <i>*</i></span><input name="contact" type="tel" inputmode="tel" autocomplete="tel" required /></label>
+      </div>
+      <div class="two">
+        <label><span class="lt">Ilang kilo <i>*</i></span>
+          <div class="qty">
+            <button type="button" data-step="-1" aria-label="Bawasan ng isang kilo">−</button>
+            <input name="kilos" type="number" min="1" step="1" value="1" required />
+            <button type="button" data-step="1" aria-label="Dagdagan ng isang kilo">+</button>
+          </div>
+        </label>
+        <label><span class="lt">Kailan kailangan</span><input name="when" type="date" /></label>
+      </div>
+      <fieldset>
+        <legend>Pick-up o delivery <i>*</i></legend>
+        <label class="pill"><input type="radio" name="mode" value="Pick-up" checked /><span>Pick-up sa Nagkaisang Nayon</span></label>
+        <label class="pill"><input type="radio" name="mode" value="Delivery" /><span>Delivery (QC area)</span></label>
+      </fieldset>
+      <label class="addr" data-addr hidden><span class="lt">Delivery address <i>*</i></span><input name="address" autocomplete="street-address" /></label>
+      <label><span class="lt">Notes</span><textarea name="notes" rows="2"></textarea></label>
+      <div class="total" aria-live="polite">Total: <b data-total>₱69</b> <small data-kilo-line>1 kilo × ₱69</small></div>
+      <p class="err" data-err role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary btn-sweep"><Icon name={fb ? 'messenger' : 'sms'} />{fb ? 'Ipadala sa Facebook' : 'Ipadala bilang text'}<Icon name="arrow" /></button>
+        <button type="button" class="btn btn-ghost" data-copy>Kopyahin ang order</button>
+      </div>
+      <p class="fine">Walang bayad online. We confirm your order and total by message.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const PRICE = 69;
+  document.querySelectorAll<HTMLFormElement>('[data-order-form]').forEach((form) => {
+    const kilos = form.elements.namedItem('kilos') as HTMLInputElement;
+    const addr = form.querySelector<HTMLElement>('[data-addr]')!;
+    const total = form.querySelector<HTMLElement>('[data-total]')!;
+    const line = form.querySelector<HTMLElement>('[data-kilo-line]')!;
+    const err = form.querySelector<HTMLElement>('[data-err]')!;
+    const copyBtn = form.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
+    const mode = () => (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value || 'Pick-up');
+    const qty = () => Math.max(1, Math.floor(Number(kilos.value) || 1));
+    const empty = () => !kilos.value.trim() || Number(kilos.value) < 1;
+    const update = () => {
+      addr.hidden = mode() !== 'Delivery';
+      if (empty()) { total.textContent = '₱0'; line.textContent = 'Ilang kilo?'; return; }
+      const q = qty();
+      total.textContent = `₱${(q * PRICE).toLocaleString('en-US')}`;
+      line.textContent = `${q} ${q === 1 ? 'kilo' : 'kilos'} × ₱${PRICE}`;
+      addr.hidden = mode() !== 'Delivery';
+    };
+    form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      kilos.value = String(Math.max(1, (empty() ? 0 : qty()) + Number(b.dataset.step))); update();
+    }));
+    const clean = () => { if (!empty()) kilos.value = String(qty()); update(); };
+    kilos.addEventListener('change', clean);
+    kilos.addEventListener('blur', clean);
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    const message = () => {
+      const q = qty();
+      const lines = [
+        'Hi Pascaran Enterprise! Order po ng hilaw na miki:',
+        `Pangalan: ${val('name')}`,
+        `Contact: ${val('contact')}`,
+        `Ilang kilo: ${q} (₱${(q * PRICE).toLocaleString('en-US')})`,
+        `Pick-up o delivery: ${mode()}`,
+      ];
+      if (mode() === 'Delivery') lines.push(`Address: ${val('address')}`);
+      if (val('when')) lines.push(`Kailan: ${val('when')}`);
+      if (val('notes')) lines.push(`Notes: ${val('notes')}`);
+      return lines.join('\n');
+    };
+    const check = () => {
+      const missing = [];
+      if (!val('name')) missing.push('pangalan');
+      if (!val('contact')) missing.push('contact number');
+      if (empty()) missing.push('ilang kilo');
+      else kilos.value = String(qty());
+      if (mode() === 'Delivery' && !val('address')) missing.push('delivery address');
+      err.hidden = !missing.length;
+      err.textContent = missing.length ? `Pakilagay ang ${missing.join(', ')}.` : '';
+      return !missing.length;
+    };
+    const copy = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!check()) return;
+      const text = message();
+      const fb = form.dataset.fb;
+      if (fb) { await copy(text); window.open(fb, '_blank', 'noopener'); }
+      else window.location.href = `sms:${form.dataset.phone}?body=${encodeURIComponent(text)}`;
+    });
+    copyBtn.addEventListener('click', async () => {
+      if (!check()) return;
+      const ok = await copy(message());
+      copyBtn.textContent = ok ? 'Nakopya na!' : 'Hindi nakopya';
+      setTimeout(() => { copyBtn.textContent = 'Kopyahin ang order'; }, 2200);
+    });
+    update();
+  });
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .h2 { margin: 8px 0 20px; }
+  .lead { color: var(--on-ink-soft); max-width: 30em; }
+  .sample { margin-top: 36px; background: var(--cream); color: var(--ink); border-radius: var(--radius-card); padding: 26px 28px; rotate: -1.2deg; position: relative; box-shadow: 0 24px 50px rgb(0 0 0 / .35); transition: rotate .4s var(--ease); }
+  .sample:hover { rotate: 0deg; }
+  .tag { position: absolute; top: -16px; left: 22px; background: var(--mustard); font: 400 16px/1 var(--display); text-transform: uppercase; padding: 9px 12px; rotate: -3deg; box-shadow: 3px 3px 0 var(--maroon); }
+  dl { margin: 6px 0 0; display: grid; }
+  dl div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 9px 0; border-bottom: 2px dashed rgb(29 20 16 / .18); }
+  dt { font: 800 12px/1.6 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--maroon); }
+  dd { margin: 0; font-weight: 600; }
+  .tot { margin-top: 14px; font-weight: 600; }
+  .tot b { font: 400 24px/1 var(--display); color: var(--maroon); }
+
+  .card { background: var(--cream); color: var(--ink); border: 6px solid var(--mustard); border-radius: var(--radius-card); padding: clamp(22px, 3vw, 36px); display: grid; gap: 18px; }
+  .need { background: var(--cream-2); padding: 12px 14px; border-radius: 6px; font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label, legend { display: grid; gap: 8px; font: 800 13px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  legend { display: block; }
+  label i, legend i { font-style: normal; color: var(--maroon); }
+  input, textarea { font: 500 17px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; border: 2px solid rgb(29 20 16 / .25); border-radius: 6px; padding: 12px 14px; width: 100%; transition: border-color .2s, box-shadow .2s; }
+  input:hover, textarea:hover { border-color: rgb(29 20 16 / .5); }
+  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--maroon); box-shadow: 0 0 0 3px rgb(125 29 26 / .2); }
+  .qty { display: grid; grid-template-columns: 48px 1fr 48px; }
+  .qty input { text-align: center; border-radius: 0; border-inline: 0; font-weight: 800; }
+  .qty button { background: var(--ink); color: var(--cream); border: 0; font: 800 22px/1 var(--sans); cursor: pointer; transition: background-color .2s; }
+  .qty button:first-child { border-radius: 6px 0 0 6px; }
+  .qty button:last-child { border-radius: 0 6px 6px 0; }
+  .qty button:hover, .qty button:focus-visible { background: var(--maroon); }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  legend { margin-bottom: 8px; width: 100%; }
+  .pill { display: inline-flex; cursor: pointer; }
+  .pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pill span { font: 700 15px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); padding: 12px 16px; border: 2px solid var(--ink); border-radius: 999px; transition: background-color .2s, color .2s; }
+  .pill:hover span { background: var(--cream-2); }
+  .pill input:checked + span { background: var(--ink); color: var(--mustard); }
+  .pill input:focus-visible + span { outline: 3px solid var(--maroon); outline-offset: 2px; }
+  .addr[hidden] { display: none; }
+  .total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 3px solid var(--ink); font: 800 16px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; }
+  .total b { font: 400 40px/1 var(--display); color: var(--maroon); }
+  .total small { font: 600 15px/1 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
+  .err { color: var(--maroon); font-weight: 700; }
+  .err[hidden] { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions .btn-ghost { color: var(--ink); }
+  .actions .btn-ghost:hover, .actions .btn-ghost:focus-visible { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .fine { font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } dl div { grid-template-columns: 1fr; gap: 2px; } }
+</style>

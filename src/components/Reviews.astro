@@ -1,0 +1,35 @@
+---
+import content from '../data/content.json';
+import Icon from './Icon.astro';
+---
+<section class="sec on-maroon reviews" data-nav-dark aria-labelledby="reviews-title">
+  <div class="wrap">
+    <p class="script" data-reveal>Sabi ng mga suki</p>
+    <h2 class="h2" id="reviews-title" data-split>Binabalik-balikan</h2>
+    <ul class="grid">
+      {content.reviews.map((r, i) => (
+        <li data-reveal class="lift" style={`--tilt:${[-1.5, 1, -0.5][i]}deg`}>
+          <figure>
+            <div class="stars" aria-label="5 out of 5">{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</div>
+            <blockquote><p>“{r.quote}”</p></blockquote>
+            <figcaption><b>{r.name}</b><span>{r.role}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .h2 { margin: 8px 0 48px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; }
+  li { background: var(--cream); color: var(--ink); border-radius: var(--radius-card); padding: 30px; rotate: var(--tilt); }
+  li:hover { rotate: 0deg; }
+  figure { margin: 0; display: flex; flex-direction: column; height: 100%; gap: 18px; }
+  .stars { display: flex; gap: 4px; color: var(--mustard); }
+  .stars :global(svg) { width: 20px; height: 20px; filter: drop-shadow(1px 1px 0 var(--maroon)); }
+  blockquote { margin: 0; flex: 1; font-size: 18px; line-height: 1.6; }
+  figcaption { display: grid; gap: 2px; padding-top: 16px; border-top: 2px dashed rgb(29 20 16 / .2); }
+  figcaption b { font: 800 16px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .04em; }
+  figcaption span { color: var(--ink-soft); font-size: 15px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } li { rotate: 0deg; } }
+</style>

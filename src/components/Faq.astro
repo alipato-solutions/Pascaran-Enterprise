@@ -1,0 +1,42 @@
+---
+// From the library Faq skeleton (native <details>), styled for Karatula.
+import content from '../data/content.json';
+const items = content.faq;
+---
+<section class="sec on-cream faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <div class="intro">
+      <p class="script" data-reveal>May tanong?</p>
+      <h2 class="h2" id="faq-title" data-split>Mga madalas itanong</h2>
+      <p data-reveal>Kung wala dito ang sagot, message lang kay Jorge. Mabilis sumagot.</p>
+    </div>
+    <div class="list">
+      {items.map((f) => (
+        <details data-reveal>
+          <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .h2 { margin: 8px 0 20px; }
+  .intro p:last-child { color: var(--ink-soft); max-width: 26em; }
+  .list { border-top: 3px solid var(--ink); }
+  details { border-bottom: 2px dashed rgb(29 20 16 / .25); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: pointer; padding: 22px 0; font: 800 18px/1.35 var(--sans); transition: color .25s; }
+  summary:hover, summary:focus-visible { color: var(--maroon); }
+  summary::-webkit-details-marker { display: none; }
+  details p { padding: 0 56px 24px 0; color: var(--ink-soft); }
+  i { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--leaf); color: var(--cream); transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .25s; }
+  summary:hover i, summary:focus-visible i { background: var(--maroon); }
+  i::before, i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 2.5px; background: currentColor; translate: -50% -50%; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  i::after { transform: rotate(90deg); }
+  details[open] i { transform: rotate(180deg); }
+  details[open] i::after { transform: rotate(0deg); }
+  details[open] p { animation: faq-open .45s cubic-bezier(.16,1,.3,1); }
+  @keyframes faq-open { from { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } details p { padding-right: 0; } }
+</style>

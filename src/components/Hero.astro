@@ -1,0 +1,70 @@
+---
+import { getSite, orderLink } from '../lib/site';
+import Icon from './Icon.astro';
+const site = await getSite();
+const order = orderLink(site);
+const desc = 'Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noodle dish from Cabagan, Isabela, in the Philippines, made with fresh or dried miki noodles coated in a rich broth and soy-based sauce.';
+---
+<section class="hero" data-nav-dark aria-labelledby="hero-title">
+  <div class="photo">
+    <div class="ph" data-parallax="12">
+      <video class="vid" autoplay muted loop playsinline preload="auto" poster="/videos/pancit-plated-poster.jpg" aria-hidden="true" data-intro-img="lamp" data-loop-video>
+        <source src="/videos/pancit-plated-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+        <source src="/videos/pancit-plated.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+  <div class="inner wrap">
+    <div class="copy">
+      <p class="script" data-intro="1">Sariwang hilaw na miki</p>
+      <h1 id="hero-title" data-split="chars"><span>Miki</span> <span>Cabagan</span></h1>
+      <p class="lead" data-intro="2">{desc}</p>
+      <p class="lead note" data-intro="2">We sell the raw miki, fresh and by the kilo, so you can cook it at home or for your business.</p>
+      <div class="ctas" data-intro="3">
+        <a class="btn btn-primary btn-sweep" href={order.href} {...(order.external ? { target: '_blank', rel: 'noopener' } : {})}><Icon name={order.icon} />{order.label}<Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="#order-form">Order form</a>
+      </div>
+    </div>
+    <div class="board" data-intro="4" aria-label="₱69 per kilo">
+      <p class="s">Presyong kapitbahay</p>
+      <p class="p">₱69</p>
+      <p class="u">per kilo</p>
+      <p class="k">hilaw na miki</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: max(100svh, 760px); display: flex; align-items: flex-end; color: var(--cream); overflow: hidden; background: var(--ink); }
+  .photo { position: absolute; inset: 0 0 0 30%; }
+  .ph { position: absolute; inset: -6% 0; }
+  .vid { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1d1410 0%, rgb(29 20 16 / .8) 12%, rgb(29 20 16 / .2) 34%, rgb(29 20 16 / 0) 55%), linear-gradient(0deg, rgb(29 20 16 / .6), transparent 30%), linear-gradient(180deg, rgb(29 20 16 / .45), transparent 18%); }
+  .inner { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 140px; padding-bottom: clamp(56px, 7vw, 96px); }
+  .copy { max-width: 700px; }
+  .script { color: var(--mustard); font-size: clamp(32px, 3.4vw, 48px); }
+  h1 { font: 400 clamp(68px, 8.6vw, 124px)/.92 var(--display); text-transform: uppercase; margin: 10px 0 26px; letter-spacing: -.01em; }
+  h1 > span { display: block; }
+  .lead { color: var(--on-ink-soft); max-width: 36em; }
+  .note { margin-top: 12px; color: var(--mustard-soft); font-weight: 600; }
+  .ctas { margin-top: 32px; }
+  .btn :global(svg) { flex: none; }
+  .board { flex: none; margin-bottom: 8px; }
+  .board .k { font: 400 24px/1 var(--script); color: var(--mustard); margin-top: 8px; }
+  @media (max-width: 900px) {
+    .hero { min-height: auto; display: block; }
+    .photo { position: relative; inset: auto; height: 58svh; min-height: 340px; }
+    .photo::after { background: linear-gradient(to top, #1d1410 0%, rgb(29 20 16 / 0) 45%); }
+    .inner { flex-direction: column-reverse; align-items: stretch; padding-top: 0; margin-top: -120px; }
+    .board { align-self: flex-end; margin: 0 6px -6px 0; padding: 16px 24px 18px; }
+    .board .p { font-size: 72px; }
+    h1 { font-size: clamp(48px, 15vw, 96px); }
+    .ph { inset: 0; }
+    .vid { object-position: 55% 50%; }
+  }
+</style>
+
+<script>
+  import { loopVideos } from '../lib/loop-video';
+  loopVideos();
+</script>

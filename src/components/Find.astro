@@ -1,0 +1,48 @@
+---
+import { getSite, orderLink, telHref, smsHref, mapsHref } from '../lib/site';
+import Icon from './Icon.astro';
+const site = await getSite();
+const order = orderLink(site);
+---
+<section class="sec on-ink" id="hanapin" data-nav-dark aria-labelledby="find-title">
+  <div class="wrap grid">
+    <div>
+      <p class="script" data-reveal>Dito lang kami sa Novaliches</p>
+      <h2 class="h2" id="find-title" data-split>Hanapin kami</h2>
+      <p class="lead" data-reveal>Order ahead, then pick up your raw miki fresh from Jorge's place. Open for orders Monday to Saturday, 8:00 AM to 6:00 PM.</p>
+      <ul class="rows" data-reveal>
+        <li><a class="row row-shift" href={mapsHref(site)} target="_blank" rel="noopener"><Icon name="pin" /><span><small>Address</small>{site.address}</span><Icon name="arrow" class="arrow" /></a></li>
+        <li><a class="row row-shift" href={telHref(site)}><Icon name="phone" /><span><small>Call</small>{site.phone}</span><Icon name="arrow" class="arrow" /></a></li>
+        <li><a class="row row-shift" href={smsHref(site)}><Icon name="sms" /><span><small>Text</small>{site.phone}</span><Icon name="arrow" class="arrow" /></a></li>
+      </ul>
+    </div>
+    <div class="sign" data-reveal>
+      <p class="s">Pascaran Enterprise</p>
+      <p class="big">Sariwang<br>Miki</p>
+      <p class="addr">18 Reynaldo Street<br>Nagkaisang Nayon</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-sweep" href={order.href} {...(order.external ? { target: '_blank', rel: 'noopener' } : {})}><Icon name={order.icon} />{order.label}</a>
+        <a class="btn btn-ghost" href={mapsHref(site)} target="_blank" rel="noopener"><Icon name="pin" />Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 112px); align-items: center; }
+  .h2 { margin: 8px 0 20px; }
+  .lead { color: var(--on-ink-soft); max-width: 32em; }
+  .rows { list-style: none; padding: 0; margin: 32px 0 0; border-top: 2px dashed rgb(255 247 232 / .2); }
+  .row { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 2px dashed rgb(255 247 232 / .2); text-decoration: none; }
+  .row > :global(svg:first-child) { flex: none; width: 26px; height: 26px; color: var(--mustard); }
+  .row span { flex: 1; display: grid; gap: 2px; font: 600 18px/1.4 var(--sans); }
+  .row small { font: 800 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mustard); }
+  .row :global(.arrow) { flex: none; width: 22px; height: 22px; }
+  .sign { background: var(--maroon); border: 8px solid var(--mustard); padding: clamp(28px, 4vw, 48px); rotate: 1.5deg; box-shadow: 0 30px 60px rgb(0 0 0 / .45); }
+  .sign .s { font: 400 34px/1 var(--script); color: var(--mustard); }
+  .sign .big { font: 400 clamp(52px, 6vw, 88px)/.92 var(--display); text-transform: uppercase; margin: 14px 0 18px; }
+  .addr { font: 800 18px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--on-ink-soft); margin-bottom: 28px; }
+  .sign .btn { box-shadow: 4px 4px 0 var(--ink); }
+  .sign .btn-ghost { box-shadow: none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .sign { rotate: 0deg; } }
+  @media (max-width: 480px) { .sign { padding: 24px 20px; border-width: 6px; } .sign .big { font-size: 44px; } }
+</style>

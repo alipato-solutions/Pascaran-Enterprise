@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pascaran Enterprise: two hero sketches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Kalam:wght@400;700&family=Figtree:wght@400;500;700&family=Bowlby+One&family=Yellowtail&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1440px;margin:0 auto;background:#222;font-family:Figtree,sans-serif}
+  .label{background:#111;color:#fff;font:600 14px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:18px 48px}
+  .label b{color:#f5c542}
+  .ph{display:flex;align-items:flex-end;padding:14px;font:500 13px/1.35 Figtree,sans-serif;color:rgba(0,0,0,.6);background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 10px,transparent 10px 20px)}
+  .note{font:500 13px/1.45 Figtree,sans-serif;padding:16px 48px;background:#fff8c6;color:#4a3b00;border-top:1px dashed #b89a2b}
+
+  /* ---------- A: Lutong Bahay ---------- */
+  .A{--cream:#f6eddc;--paper:#fbf6ec;--soy:#4a2a17;--yolk:#e9a826;--leaf:#3f6b3a;--red:#b8342a;background:var(--cream);color:var(--soy)}
+  .A .weave{height:14px;background:
+     repeating-linear-gradient(90deg,#c99a5b 0 14px,#e7c58f 14px 28px),#c99a5b;
+     -webkit-mask:repeating-linear-gradient(0deg,#000 0 7px,rgba(0,0,0,.65) 7px 14px)}
+  .A header{display:flex;align-items:center;justify-content:space-between;padding:26px 72px}
+  .A .brand{font:400 26px/1 'Young Serif',serif}
+  .A .brand small{display:block;font:400 15px/1.2 Kalam,cursive;color:var(--red);margin-top:4px}
+  .A nav{display:flex;gap:34px;font-weight:500;font-size:16px}
+  .A .btn{display:inline-flex;align-items:center;gap:10px;background:var(--soy);color:var(--paper);border-radius:999px;padding:16px 26px;font-weight:700;font-size:16px}
+  .A .btn.ghost{background:transparent;color:var(--soy);border:2px solid var(--soy)}
+  .A .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:40px 72px 90px;align-items:center;min-height:780px}
+  .A .kicker{font:700 22px/1 Kalam,cursive;color:var(--leaf)}
+  .A h1{font:400 70px/1.05 'Young Serif',serif;margin:18px 0 22px;letter-spacing:-.01em}
+  .A h1 em{font-style:normal;color:var(--red);border-bottom:5px solid var(--yolk)}
+  .A .lead{font-size:19px;line-height:1.6;max-width:540px;color:#5d3d28}
+  .A .ctas{display:flex;gap:14px;margin-top:34px}
+  .A .meta{display:flex;gap:28px;margin-top:34px;font-size:15px;color:#6b4c37}
+  .A .stage{position:relative;height:640px}
+  .A .bilao{position:absolute;inset:20px 10px 40px 40px;border-radius:50%;background:#e8c98f;border:18px solid #c99a5b;box-shadow:0 30px 60px rgba(74,42,23,.25)}
+  .A .bilao .ph{position:absolute;inset:26px;border-radius:50%;background-color:#d9b06a;align-items:center;justify-content:center;text-align:center}
+  .A .tag{position:absolute;right:-6px;bottom:30px;background:var(--paper);padding:20px 26px 18px;transform:rotate(6deg);box-shadow:0 12px 24px rgba(0,0,0,.18);border:1px solid #e3d3b5}
+  .A .tag::before{content:"";position:absolute;left:18px;top:-30px;width:2px;height:34px;background:#8a6a45}
+  .A .tag .p{font:400 64px/1 'Young Serif',serif;color:var(--red)}
+  .A .tag .u{font:700 22px/1 Kalam,cursive}
+  .A .badge{position:absolute;left:0;top:10px;width:150px;height:150px;border-radius:50%;background:var(--leaf);color:#f6eddc;display:grid;place-items:center;text-align:center;font:700 15px/1.2 Kalam,cursive;padding:20px;transform:rotate(-10deg)}
+  .A .body{background:var(--paper);padding:100px 72px}
+  .A h2{font:400 52px/1.05 'Young Serif',serif;max-width:700px}
+  .A .occ{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+  .A .card{background:var(--cream);border-radius:18px;padding:14px 14px 26px;transform:rotate(var(--r))}
+  .A .card .ph{height:240px;border-radius:12px;background-color:#e6d4b1}
+  .A .card h3{font:400 26px/1.1 'Young Serif',serif;margin:20px 8px 8px}
+  .A .card p{margin:0 8px;color:#6b4c37;line-height:1.55}
+  .A footer{background:var(--soy);color:var(--cream);padding:46px 72px;display:flex;justify-content:space-between;align-items:end}
+  .A footer .brand small{color:var(--yolk)}
+
+  /* ---------- B: Karatula ---------- */
+  .B{--maroon:#7d1d1a;--mustard:#f2b632;--ink:#1d1410;--leaf:#2f5d34;--sky:#2b6cb0;--white:#fff7e8;background:var(--ink);color:var(--white)}
+  .B header{display:flex;align-items:center;justify-content:space-between;padding:24px 64px;position:relative;z-index:2}
+  .B .brand{font:400 24px/1 'Bowlby One',sans-serif;letter-spacing:.02em}
+  .B .brand span{color:var(--mustard)}
+  .B nav{display:flex;gap:30px;font:600 15px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+  .B .btn{display:inline-flex;align-items:center;gap:10px;background:var(--mustard);color:var(--ink);padding:18px 28px;font:800 16px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;box-shadow:4px 4px 0 var(--maroon)}
+  .B .btn.ghost{background:transparent;color:var(--white);border:2px solid var(--white);box-shadow:none}
+  .B .hero{position:relative;min-height:820px;margin-top:-84px;overflow:hidden}
+  .B .hero>.ph{position:absolute;inset:0;background-color:#5a3a22;color:rgba(255,255,255,.75);align-items:flex-start;padding:130px 64px 0 900px;justify-content:flex-end}
+  .B .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,20,16,.92) 0 38%,rgba(29,20,16,.2) 70%,rgba(29,20,16,0)),linear-gradient(0deg,rgba(29,20,16,.85),transparent 40%)}
+  .B .copy{position:absolute;left:64px;bottom:150px;z-index:2;max-width:720px}
+  .B .script{font:400 46px/1 Yellowtail,cursive;color:var(--mustard)}
+  .B h1{font:400 112px/.92 'Bowlby One',sans-serif;text-transform:uppercase;margin:10px 0 24px;letter-spacing:-.01em}
+  .B .lead{font:400 19px/1.55 Archivo,sans-serif;max-width:560px;color:#f1e3c8}
+  .B .ctas{display:flex;gap:14px;margin-top:32px}
+  .B .board{position:absolute;right:64px;bottom:150px;z-index:2;background:var(--maroon);border:6px solid var(--mustard);padding:26px 34px;text-align:center;transform:rotate(-3deg);box-shadow:10px 10px 0 rgba(0,0,0,.35)}
+  .B .board .s{font:400 30px/1 Yellowtail,cursive;color:var(--mustard)}
+  .B .board .p{font:400 120px/.9 'Bowlby One',sans-serif}
+  .B .board .u{font:800 18px/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+  .B .marq{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--mustard);color:var(--ink);padding:18px 0;white-space:nowrap;overflow:hidden;font:400 30px/1 'Bowlby One',sans-serif;text-transform:uppercase}
+  .B .marq span{color:var(--maroon);margin:0 22px}
+  .B .body{background:var(--white);color:var(--ink);padding:100px 64px}
+  .B h2{font:400 60px/1 'Bowlby One',sans-serif;text-transform:uppercase}
+  .B h2 i{font:400 52px Yellowtail,cursive;text-transform:none;color:var(--maroon)}
+  .B .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border:3px solid var(--ink)}
+  .B .step{padding:34px;border-right:3px solid var(--ink)}
+  .B .step:last-child{border-right:0;background:var(--mustard)}
+  .B .step .n{font:400 72px/1 'Bowlby One',sans-serif;color:var(--maroon)}
+  .B .step h3{font:800 24px/1.1 Archivo,sans-serif;text-transform:uppercase;margin:16px 0 10px}
+  .B .step p{font:400 17px/1.55 Archivo,sans-serif}
+  .B .step .ph{height:170px;margin-top:22px;background-color:#ecdcc0}
+  .B footer{background:var(--maroon);padding:46px 64px;display:flex;justify-content:space-between;align-items:end;font-family:Archivo,sans-serif}
+</style>
+</head>
+<body>
+
+<!-- =================== DIRECTION A =================== -->
+<div class="label"><b>Direction A</b> · "Lutong Bahay": the kitchen of the house, a bilao of pancit on the table</div>
+<div class="A">
+  <div class="weave"></div>
+  <header>
+    <div class="brand">Pascaran Enterprise<small>Pancit Cabagan · Novaliches, QC</small></div>
+    <nav><span>Ang Miki</span><span>Para Sa</span><span>Paano Umorder</span><span>Hanapin Kami</span></nav>
+    <span class="btn">Order na sa Facebook →</span>
+  </header>
+  <section class="hero">
+    <div>
+      <div class="kicker">Galing Cabagan, Isabela. Luto sa Novaliches.</div>
+      <h1>Miki Cabagan, <em>lutong bahay</em> para sa merienda.</h1>
+      <p class="lead">Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noodle dish from Cabagan, Isabela, in the Philippines, made with fresh or dried miki noodles coated in a rich broth and soy-based sauce.</p>
+      <div class="ctas"><span class="btn">Order na sa Facebook →</span><span class="btn ghost">Tawag o text: 09172002888</span></div>
+      <div class="meta"><span>✦ ₱69 per kilo</span><span>✦ 18 Reynaldo Street, Nagkaisang Nayon</span></div>
+    </div>
+    <div class="stage">
+      <div class="bilao"><div class="ph">photo: top-down Pancit Cabagan in a woven bilao lined with banana leaf, lechon kawali, egg, calamansi on the side, warm window light</div></div>
+      <div class="badge">Tunay na lasang Isabela</div>
+      <div class="tag"><div class="p">₱69</div><div class="u">kada kilo</div></div>
+    </div>
+  </section>
+  <div class="weave"></div>
+  <section class="body">
+    <div class="kicker">Para sa bawat salu-salo</div>
+    <h2>Isang bilao, buong pamilya busog.</h2>
+    <div class="occ">
+      <div class="card" style="--r:-1.5deg"><div class="ph">photo: family merienda at a wooden table, plates of pancit, coffee</div><h3>Merienda ng pamilya</h3><p>Order by the kilo for an afternoon that tastes like the province.</p></div>
+      <div class="card" style="--r:1deg"><div class="ph">photo: birthday handaan spread, pancit on banana leaf</div><h3>Kaarawan at handaan</h3><p>Pancit for long life, enough for the whole barkada and the titas.</p></div>
+      <div class="card" style="--r:-.5deg"><div class="ph">photo: hands tossing miki noodles in a wok</div><h3>Pang-negosyo</h3><p>For carinderias and resellers who want real Cabagan miki.</p></div>
+    </div>
+  </section>
+  <footer>
+    <div class="brand">Pascaran Enterprise<small>Jorge Pascaran, may-ari</small></div>
+    <div style="text-align:right;line-height:1.7">18 Reynaldo Street Nagkaisang Nayon Novaliches, Quezon City<br>09172002888</div>
+  </footer>
+</div>
+<div class="note"><b>A moves like this:</b> Hero intro, page opens with the bilao spinning in a quarter-turn and the price tag swinging on its string. Text rotate (fade mode) swaps "merienda → handaan → kaarawan → fiesta" in the headline. Scribble draws the yellow line under "lutong bahay". Spinning badge on "Tunay na lasang Isabela". Clip reveal on every photo, Carousel: fan for the occasion cards, Signature on Jorge's note in the About section, Count-up on stats. Hovers: .sticker on cards (they straighten), .btn-sweep on the main button, .frame zoom on photos. Mood: friendly. All effects live at http://localhost:4400 (run <code>npm run dev</code> in _library\preview).</div>
+
+<!-- =================== DIRECTION B =================== -->
+<div class="label" style="margin-top:40px"><b>Direction B</b> · "Karatula": the hand-painted sign in front of the house, steam and soy on a dark stage</div>
+<div class="B">
+  <header>
+    <div class="brand">PASCARAN <span>ENTERPRISE</span></div>
+    <nav><span>Ang Miki</span><span>Paano Umorder</span><span>Hanapin Kami</span></nav>
+    <span class="btn">Order na →</span>
+  </header>
+  <section class="hero">
+    <div class="ph">photo (full bleed): close-up of glossy Pancit Cabagan, steam rising, dark wood table, soy-brown sauce, lechon kawali and quail eggs on top</div>
+    <div class="copy">
+      <div class="script">Tunay na taga-Isabela</div>
+      <h1>Miki<br>Cabagan</h1>
+      <p class="lead">Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noodle dish from Cabagan, Isabela, in the Philippines, made with fresh or dried miki noodles coated in a rich broth and soy-based sauce.</p>
+      <div class="ctas"><span class="btn">Order na sa Facebook →</span><span class="btn ghost">Call 09172002888</span></div>
+    </div>
+    <div class="board"><div class="s">Presyong kapitbahay</div><div class="p">₱69</div><div class="u">per kilo</div></div>
+    <div class="marq">Pancit Cabagan <span>✶</span> Lutong Isabela <span>✶</span> ₱69 kada kilo <span>✶</span> Novaliches, QC <span>✶</span> Order na sa Facebook <span>✶</span> Pancit Cabagan <span>✶</span></div>
+  </section>
+  <section class="body">
+    <h2>Paano umorder <i>— madali lang!</i></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Message si Jorge</h3><p>Tap "Order na" and send us how many kilos you need.</p><div class="ph">photo: phone with Messenger chat on a kitchen counter</div></div>
+      <div class="step"><div class="n">2</div><h3>Luto namin, sariwa</h3><p>Your miki is prepared fresh the day you pick it up.</p><div class="ph">photo: miki noodles being tossed in a big wok</div></div>
+      <div class="step"><div class="n">3</div><h3>Kain na!</h3><p>Pick up in Nagkaisang Nayon or arrange delivery with us.</p><div class="ph">photo: pancit served on banana leaf, family hands reaching</div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="brand" style="font:400 24px 'Bowlby One'">PASCARAN <span style="color:#f2b632">ENTERPRISE</span></div>
+    <div style="text-align:right;line-height:1.7">18 Reynaldo Street Nagkaisang Nayon Novaliches, Quezon City<br>09172002888</div>
+  </footer>
+</div>
+<div class="note"><b>B moves like this:</b> Hero intro with Hero photo: lamp (the photo warms up from dark like a stove light), Kinetic letters on "MIKI CABAGAN", Velocity marquee for the mustard sign band (speeds up as you scroll), Parallax on the hero photo, Zoom-out band on a big noodle close-up after the hero, Stacking cards for the 3 order steps, Count-up on stats. Hovers: .btn-sweep and a press-down shadow on buttons, .frame zoom on photos, .row-shift on links. Mood: bold, loud like a carinderia sign. All effects live at http://localhost:4400 (run <code>npm run dev</code> in _library\preview).</div>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+Client info as given by the owner (chat, 2026-12-12)
+
+Business: Pascaran Enterprise
+Owner: Jorge Pascaran
+Product (only product): Pancit Cabagan (or simply Miki Cabagan)
+Description: Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noodle dish from Cabagan, Isabela, in the Philippines, made with fresh or dried miki noodles coated in a rich broth and soy-based sauce
+Address: 18 Reynaldo Street Nagkaisang Nayon Novalches, Quezon City
+Phone: 09172002888
+Price: P69  per kilo
+
+Wishes:
+- A page for his Miki Cabagan business (only product).
+- Ordering and inquiries redirect to the owner's Facebook page or profile (link not given yet).
+- Find or generate images related to this.
+- The page should feel like home, Filipino-rooted style.

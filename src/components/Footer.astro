@@ -1,0 +1,32 @@
+---
+import { getSite, telHref, mapsHref } from '../lib/site';
+const site = await getSite();
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <div>
+      <p class="brand">PASCARAN <span>ENTERPRISE</span></p>
+      <p class="owner">Sariwang miki ni Jorge Pascaran</p>
+    </div>
+    <div class="info">
+      <a class="tlink" href={mapsHref(site)} target="_blank" rel="noopener">{site.address}</a>
+      <a class="tlink" href={telHref(site)}>{site.phone}</a>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <p>© {year} {site.name}. Sariwang miki para sa Pancit Cabagan.</p>
+    <p>Photos: Unsplash</p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--maroon-deep); color: var(--cream); padding: 56px 0 28px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 2px dashed rgb(255 247 232 / .2); }
+  .brand { font: 400 clamp(28px, 3.4vw, 44px)/1 var(--display); }
+  .brand span { color: var(--mustard); }
+  .owner { font: 400 26px/1.2 var(--script); color: var(--mustard-soft); margin-top: 8px; }
+  .info { display: grid; gap: 8px; text-align: right; font-weight: 600; }
+  .info a { justify-self: end; }
+  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; font-size: 14px; color: rgb(255 247 232 / .7); }
+  @media (max-width: 700px) { .info { text-align: left; } .info a { justify-self: start; } }
+</style>

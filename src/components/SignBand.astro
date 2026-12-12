@@ -1,0 +1,18 @@
+---
+const items = ['Sariwang miki', 'Pang-Pancit Cabagan', '₱69 kada kilo', 'Novaliches, QC', 'Order na!'];
+const loop = [...items, ...items, ...items, ...items];
+---
+<div class="band">
+  <p class="sr-only">Sariwang miki para sa Pancit Cabagan, ₱69 kada kilo, Novaliches, Quezon City.</p>
+  <div class="marquee" data-velocity-marquee="70" aria-hidden="true">
+    <div class="marquee-track">{loop.map((t) => <span class="item">{t}<i>✶</i></span>)}</div>
+  </div>
+</div>
+<style>
+  .band { background: var(--mustard); color: var(--ink); padding: 18px 0; border-block: 4px solid var(--ink); }
+  .marquee { mask-image: none; }
+  .marquee-track { gap: 0; }
+  .item { font: 400 clamp(22px, 2.4vw, 32px)/1 var(--display); text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; }
+  i { font-style: normal; color: var(--maroon); margin: 0 26px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

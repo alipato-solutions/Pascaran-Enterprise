@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import content from '../data/content.json';
+import miki from '../assets/images/food/fresh-miki.jpg';
+---
+<section class="sec on-cream" id="miki" aria-labelledby="miki-title">
+  <div class="wrap grid">
+    <div class="text">
+      <p class="script" data-reveal>Hilaw na miki, para sa lutong bahay</p>
+      <h2 class="h2" id="miki-title" data-split>Ito ang miki ng Cabagan</h2>
+      <p class="lead" data-reveal>In Cabagan, Isabela, pancit starts with the right miki. Jorge Pascaran grew up on it, and now makes the same fresh, raw miki for Metro Manila, sold by the kilo from his home in Nagkaisang Nayon. You bring the broth, the toyo and the lechon kawali.</p>
+      <ul class="traits">
+        {content.traits.map((t) => (
+          <li data-reveal><span class="tick"><Icon name="check" strokeWidth={3} /></span><div><h3>{t.title}</h3><p>{t.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+    <figure class="pic" data-reveal>
+      <div class="frame"><Image src={miki} alt="Fresh raw egg miki noodles, close up" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 45vw" /></div>
+      <span class="tag sticker">Sariwa araw-araw</span>
+    </figure>
+  </div>
+  <div class="wrap">
+    <ul class="facts">
+      {content.facts.map((f) => (
+        <li data-reveal><b>{f.prefix}{f.count ? <span data-count={f.value}>{f.value}</span> : <span>{f.value}</span>}{f.suffix}</b><span>{f.label}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .h2 { margin: 8px 0 24px; max-width: 12ch; }
+  .lead { color: var(--ink-soft); max-width: 34em; }
+  .traits { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 22px; }
+  .traits li { display: flex; gap: 16px; align-items: flex-start; }
+  .tick { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--leaf); color: var(--cream); display: grid; place-items: center; }
+  .tick :global(svg) { width: 18px; height: 18px; }
+  h3 { font: 800 20px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 4px; }
+  .traits p { color: var(--ink-soft); }
+  .pic { position: relative; margin: 0; }
+  .frame { aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgb(74 42 23 / .25); }
+  .tag { position: absolute; left: -14px; bottom: 34px; background: var(--leaf); color: var(--cream); font: 400 26px/1 var(--script); padding: 12px 20px 14px; rotate: -4deg; box-shadow: 0 10px 22px rgb(0 0 0 / .2); }
+  .pic:hover .tag { rotate: 2deg; }
+  .facts { list-style: none; padding: 0; margin: clamp(64px, 8vw, 104px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--ink); }
+  .facts li { padding: 28px 24px 0 0; display: grid; gap: 6px; }
+  .facts li + li { padding-left: 24px; border-left: 2px dashed rgb(29 20 16 / .25); }
+  .facts b { font: 400 clamp(44px, 4.4vw, 64px)/1 var(--display); text-transform: uppercase; color: var(--maroon); }
+  .facts li > span { font: 600 16px/1.4 var(--sans); color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .tag { left: 10px; }
+    .facts { grid-template-columns: 1fr; }
+    .facts li + li { padding-left: 0; border-left: 0; border-top: 2px dashed rgb(29 20 16 / .25); margin-top: 24px; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import { getSite, orderLink } from '../lib/site';
+import Icon from './Icon.astro';
+const site = await getSite();
+const order = orderLink(site);
+const links = [['#miki', 'Ang Miki'], ['#presyo', 'Presyo'], ['#umorder', 'Paano Umorder'], ['#order-form', 'Order Form'], ['#hanapin', 'Hanapin Kami']];
+---
+<header class="site-header" data-header data-hide-on-scroll>
+  <a class="brand" href="#main" aria-label={`${site.name}, back to top`}>PASCARAN <span>ENTERPRISE</span></a>
+  <nav aria-label="Main">
+    <ul>{links.map(([href, label]) => <li><a class="tlink" href={href}>{label}</a></li>)}</ul>
+  </nav>
+  <a class="btn btn-primary btn-sweep cta" href={order.href} {...(order.external ? { target: '_blank', rel: 'noopener' } : {})}>
+    {order.short}<Icon name="arrow" />
+  </a>
+</header>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px var(--gutter); color: var(--ink); background: rgb(255 247 232 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(29 20 16 / .08); transition: transform .4s var(--ease), background-color .3s, color .3s, border-color .3s; }
+  :global(.nav-on-dark) .site-header { background: rgb(29 20 16 / .55); color: var(--cream); border-color: transparent; }
+  .site-header:global(.is-hidden) { transform: translateY(-110%); }
+  .brand { font: 400 22px/1 var(--display); letter-spacing: .02em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .brand span { color: var(--maroon); transition: color .3s; }
+  .brand { transition: letter-spacing .3s var(--ease); }
+  .brand:hover, .brand:focus-visible { letter-spacing: .05em; }
+  .brand:hover span, .brand:focus-visible span { color: var(--maroon-deep); }
+  :global(.nav-on-dark) .brand:hover span, :global(.nav-on-dark) .brand:focus-visible span { color: var(--mustard-soft); }
+  :global(.nav-on-dark) .brand span { color: var(--mustard); }
+  ul { display: flex; gap: clamp(16px, 2vw, 30px); list-style: none; margin: 0; padding: 0; }
+  nav a { white-space: nowrap; font: 600 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+  .cta { padding: 13px 20px; font-size: 14px; white-space: nowrap; }
+  .cta :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 1180px) { nav { display: none; } }
+  @media (max-width: 600px) { .site-header { gap: 12px; } .cta :global(svg) { display: none; } .brand { font-size: 16px; } .cta { width: auto; padding: 11px 14px; font-size: 13px; } }
+</style>

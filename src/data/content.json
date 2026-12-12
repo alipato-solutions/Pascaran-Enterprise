@@ -1,0 +1,183 @@
+{
+  "traits": [
+    {
+      "title": "Sariwa, hindi bilasa",
+      "text": "Raw miki made in small batches, so every kilo you get is soft, springy and fresh."
+    },
+    {
+      "title": "Dilaw at makapal",
+      "text": "Thick, egg-yellow noodles with the bite you need for real Pancit Cabagan."
+    },
+    {
+      "title": "Handa nang lutuin",
+      "text": "No soaking, no fuss. Straight into your kawali with broth and toyo."
+    }
+  ],
+  "facts": [
+    {
+      "value": "69",
+      "prefix": "₱",
+      "suffix": "",
+      "label": "per kilo, hilaw na miki",
+      "count": false
+    },
+    {
+      "value": "1",
+      "prefix": "",
+      "suffix": "",
+      "label": "produkto lang: sariwang miki, kaya tutok sa kalidad",
+      "count": false
+    },
+    {
+      "value": "Cabagan",
+      "prefix": "",
+      "suffix": "",
+      "label": "Isabela, kung saan galing ang miki",
+      "count": false
+    }
+  ],
+  "steps": [
+    {
+      "n": "1",
+      "title": "Punan ang order form",
+      "text": "Tell us your name, how many kilos, and if it's for pick-up or delivery. The form writes the message for you.",
+      "img": "miki-tray",
+      "alt": "A tray of fresh yellow noodles"
+    },
+    {
+      "n": "2",
+      "title": "Ihahanda namin",
+      "text": "We weigh and pack your raw miki fresh on the day you need it, never the night before.",
+      "img": "miki-nests-bin",
+      "alt": "Fresh raw noodle nests packed in a steel tray"
+    },
+    {
+      "n": "3",
+      "title": "Kunin o ipa-deliver",
+      "text": "Pick up at Nagkaisang Nayon, Novaliches, or ask us about delivery around Quezon City.",
+      "img": "fresh-miki",
+      "alt": "Fresh raw egg miki noodles, close up"
+    }
+  ],
+  "occasions": [
+    {
+      "tag": "Pang-handaan",
+      "title": "Magluluto para sa fiesta at kaarawan",
+      "img": "boodle-banana-leaf",
+      "alt": "Friends sharing a boodle feast on banana leaves"
+    },
+    {
+      "tag": "Pang-pamilya",
+      "title": "Lutong bahay na Pancit Cabagan",
+      "img": "family-home-table",
+      "alt": "A family sharing a meal around the table at home"
+    },
+    {
+      "tag": "Pang-kaarawan",
+      "title": "Pancit para sa mahabang buhay",
+      "img": "kids-party",
+      "alt": "Children gathering around the food at a birthday party"
+    },
+    {
+      "tag": "Pang-negosyo",
+      "title": "Carinderia, sari-sari at reseller",
+      "img": "miki-nests-rows",
+      "alt": "Rows of fresh raw miki nests ready for a carinderia order"
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "Sariwa talaga ang miki, hindi madurog pag niluto. Parang yung nabibili namin sa Isabela.",
+      "name": "Marites D.",
+      "role": "Novaliches, QC"
+    },
+    {
+      "quote": "Five kilos every week for my carinderia. Consistent ang kapal at laging on time.",
+      "name": "Ramon V.",
+      "role": "Fairview, QC"
+    },
+    {
+      "quote": "Ang dali umorder, nag-text lang ako ng ilang kilo. Sulit sa ₱69 per kilo.",
+      "name": "Joy A.",
+      "role": "Caloocan"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hilaw o luto po ba ang miki?",
+      "a": "Hilaw (raw) po. We sell fresh miki noodles by the kilo, ready for you to cook your own Pancit Cabagan."
+    },
+    {
+      "q": "Gaano katagal bago masira ang hilaw na miki?",
+      "a": "Keep it in the refrigerator and cook within 3 days. For longer, store it in the freezer and thaw before cooking."
+    },
+    {
+      "q": "Ilang tao ang kasya sa isang kilo?",
+      "a": "One kilo of raw miki cooks into enough Pancit Cabagan for about 8 to 10 people."
+    },
+    {
+      "q": "May minimum order po ba?",
+      "a": "Ang minimum ay 1 kilo. For 10 kilos or more, please order at least a day ahead."
+    },
+    {
+      "q": "May delivery po ba?",
+      "a": "Pick-up is at Nagkaisang Nayon, Novaliches. For delivery around Quezon City, tell us in the form and we'll arrange a rider."
+    },
+    {
+      "q": "Pwede po ba pang-negosyo o reseller?",
+      "a": "Yes. Carinderias, sari-sari stores and resellers are welcome. Ask us about a regular weekly order."
+    }
+  ],
+  "making": [
+    {
+      "img": "flour-egg",
+      "alt": "Flour and a fresh egg on a wooden board",
+      "title": "Harina at itlog"
+    },
+    {
+      "img": "miki-dough",
+      "alt": "Hands kneading a yellow noodle dough",
+      "title": "Masa, minamasa"
+    },
+    {
+      "img": "miki-making",
+      "alt": "Hands pulling fresh noodles from a noodle cutter",
+      "title": "Hinihiwa nang manipis"
+    },
+    {
+      "img": "miki-tray",
+      "alt": "A tray of fresh yellow noodles ready to pack",
+      "title": "Binabalot, sariwa"
+    }
+  ],
+  "sampleOrder": [
+    [
+      "Pangalan",
+      "Ana Reyes"
+    ],
+    [
+      "Contact number",
+      "0917 XXX XXXX"
+    ],
+    [
+      "Ilang kilo",
+      "3 kilos"
+    ],
+    [
+      "Pick-up o delivery",
+      "Delivery"
+    ],
+    [
+      "Address",
+      "Blk 4 Lot 12, Sampaguita St., Novaliches, QC"
+    ],
+    [
+      "Kailan kailangan",
+      "Sabado, 10:00 AM"
+    ],
+    [
+      "Notes",
+      "Pang-handaan sa birthday"
+    ]
+  ]
+}

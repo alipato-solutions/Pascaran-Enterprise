@@ -1,0 +1,56 @@
+---
+import { getSite, orderLink } from '../lib/site';
+import Icon from './Icon.astro';
+const site = await getSite();
+const order = orderLink(site);
+const uses = ['Hilaw na miki, sariwa, timbang na timbang', 'Isang kilo, 8 hanggang 10 na tao kapag naluto', 'Pang-handaan: kaarawan, binyag, fiesta', 'Para sa carinderia, sari-sari at reseller'];
+---
+<section class="sec on-ink presyo" id="presyo" data-nav-dark aria-labelledby="presyo-title">
+  <div class="bgv" aria-hidden="true">
+    <video class="vid" autoplay muted loop playsinline preload="metadata" poster="/videos/pancit-cooking-poster.jpg" data-loop-video>
+      <source src="/videos/pancit-cooking-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+      <source src="/videos/pancit-cooking.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="wrap grid">
+    <div class="board big" data-reveal>
+      <p class="s">Hilaw na miki</p>
+      <p class="p">₱69</p>
+      <p class="u">per kilo</p>
+    </div>
+    <div>
+      <p class="script" data-reveal>Sulit sa bawat kilo</p>
+      <h2 class="h2" id="presyo-title" data-split>Isang kilo, sapat sa isang bilao</h2>
+      <ul class="uses">{uses.map((u) => <li data-reveal><Icon name="check" strokeWidth={3} />{u}</li>)}</ul>
+      <div class="ctas" data-reveal>
+        <a class="btn btn-primary btn-sweep" href={order.href} {...(order.external ? { target: '_blank', rel: 'noopener' } : {})}><Icon name={order.icon} />{order.label}<Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="#order-form">Order form</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .presyo { position: relative; overflow: hidden; }
+  .bgv { position: absolute; inset: 0 40% 0 0; }
+  .bgv .vid { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .bgv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, #1d1410 0%, rgb(29 20 16 / .7) 22%, rgb(29 20 16 / .25) 55%, rgb(29 20 16 / .35) 100%), linear-gradient(0deg, rgb(29 20 16 / .6), transparent 30%), linear-gradient(180deg, rgb(29 20 16 / .6), transparent 30%); }
+  .grid { position: relative; display: grid; grid-template-columns: auto 1fr; gap: clamp(48px, 8vw, 128px); align-items: center; }
+  .big { padding: 40px 56px 44px; rotate: -4deg; }
+  .big .p { font-size: clamp(120px, 15vw, 210px); }
+  .big .s { font-size: 38px; }
+  .h2 { margin: 8px 0 28px; max-width: 14ch; }
+  .uses { list-style: none; padding: 0; margin: 0 0 36px; display: grid; gap: 14px; }
+  .uses li { display: flex; gap: 14px; align-items: center; font: 600 18px/1.4 var(--sans); color: var(--on-ink-soft); padding-bottom: 14px; border-bottom: 2px dashed rgb(255 247 232 / .18); }
+  .uses :global(svg) { flex: none; width: 22px; height: 22px; color: var(--mustard); }
+  @media (max-width: 900px) {
+    .bgv { inset: 0 0 auto 0; height: 440px; }
+    .bgv::after { background: linear-gradient(0deg, #1d1410 0%, rgb(29 20 16 / .3) 60%, rgb(29 20 16 / .5)); }
+    .grid { grid-template-columns: 1fr; }
+    .big { justify-self: center; padding: 28px 40px 32px; }
+  }
+</style>
+
+<script>
+  import { loopVideos } from '../lib/loop-video';
+  loopVideos();
+</script>
