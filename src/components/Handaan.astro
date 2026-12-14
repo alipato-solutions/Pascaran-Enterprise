@@ -6,7 +6,7 @@ const pic = (n: string) => imgs[`../assets/images/food/${n}.jpg`].default;
 ---
 <section class="sec on-ink" id="handaan" data-nav-dark aria-labelledby="handaan-title">
   <div class="wrap">
-    <p class="script" data-reveal>Sino ang bumibili ng miki namin</p>
+    <p class="script" data-reveal>Pang-araw-araw, pang-handaan, pang-negosyo</p>
     <h2 class="h2" id="handaan-title" data-split>Para sa bahay, handaan at negosyo</h2>
     <ul class="grid">
       {content.occasions.map((o, i) => (
@@ -21,21 +21,18 @@ const pic = (n: string) => imgs[`../assets/images/food/${n}.jpg`].default;
 </section>
 <style>
   .h2 { margin: 8px 0 48px; max-width: 16ch; }
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; }
-  .c3 { grid-column: span 2; }
-  .c3 .frame { aspect-ratio: 16 / 7; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; }
   .card { position: relative; min-width: 0; }
   .frame { margin: 0; aspect-ratio: 4 / 3; }
   .c0 { grid-row: span 2; }
   .c0 .frame { aspect-ratio: auto; height: 100%; min-height: 300px; }
+  .c0 .frame :global(img) { object-position: 60% 50%; }
   .card::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-media); background: linear-gradient(0deg, rgb(29 20 16 / .8), transparent 50%); pointer-events: none; }
   .tag { position: absolute; z-index: 1; left: 18px; top: 18px; background: var(--mustard); color: var(--ink); font: 400 20px/1 var(--display); text-transform: uppercase; padding: 10px 14px; rotate: -3deg; box-shadow: 3px 3px 0 var(--maroon); }
   .t { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; font: 800 20px/1.25 var(--sans); text-transform: uppercase; letter-spacing: .02em; }
   @media (max-width: 700px) {
     .grid { grid-template-columns: 1fr; }
     .c0 { grid-row: auto; }
-    .c3 { grid-column: auto; }
-    .c3 .frame { aspect-ratio: 4 / 3; }
     .c0 .frame { aspect-ratio: 4 / 3; min-height: 0; height: auto; }
     .frame { min-height: 0; height: auto; }
   }

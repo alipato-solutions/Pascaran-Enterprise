@@ -3,7 +3,7 @@ import { getSite, orderLink } from '../lib/site';
 import Icon from './Icon.astro';
 const site = await getSite();
 const order = orderLink(site);
-const desc = 'Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noodle dish from Cabagan, Isabela, in the Philippines, made with fresh or dried miki noodles coated in a rich broth and soy-based sauce.';
+const desc = 'Ang Pancit Cabagan (o Miki Cabagan) ay masisingong ginisang pansit mula sa Cabagan, Isabela, gawa sa sariwa o tuyong miki na nababalot ng malasang sabaw at sarsang toyo.';
 ---
 <section class="hero" data-nav-dark aria-labelledby="hero-title">
   <div class="photo">
@@ -16,10 +16,10 @@ const desc = 'Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noo
   </div>
   <div class="inner wrap">
     <div class="copy">
-      <p class="script" data-intro="1">Sariwang hilaw na miki</p>
+      <p class="script" data-intro="1">Sariwang miki</p>
       <h1 id="hero-title" data-split="chars"><span>Miki</span> <span>Cabagan</span></h1>
       <p class="lead" data-intro="2">{desc}</p>
-      <p class="lead note" data-intro="2">We sell the raw miki, fresh and by the kilo, so you can cook it at home or for your business.</p>
+      <p class="lead note" data-intro="2">Sariwang miki ang binebenta namin, kada kilo, para maluto mo sa bahay o sa negosyo mo.</p>
       <div class="ctas" data-intro="3">
         <a class="btn btn-primary btn-sweep" href={order.href} {...(order.external ? { target: '_blank', rel: 'noopener' } : {})}><Icon name={order.icon} />{order.label}<Icon name="arrow" /></a>
         <a class="btn btn-ghost" href="#order-form">Order form</a>
@@ -29,7 +29,7 @@ const desc = 'Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noo
       <p class="s">Presyong kapitbahay</p>
       <p class="p">₱69</p>
       <p class="u">per kilo</p>
-      <p class="k">hilaw na miki</p>
+      <p class="s k">Masisingo</p>
     </div>
   </div>
 </section>
@@ -50,7 +50,7 @@ const desc = 'Pancit Cabagan (or simply Miki Cabagan) is a savory stir-fried noo
   .ctas { margin-top: 32px; }
   .btn :global(svg) { flex: none; }
   .board { flex: none; margin-bottom: 8px; }
-  .board .k { font: 400 24px/1 var(--script); color: var(--mustard); margin-top: 8px; }
+  .board .k { margin-top: 10px; }
   @media (max-width: 900px) {
     .hero { min-height: auto; display: block; }
     .photo { position: relative; inset: auto; height: 58svh; min-height: 340px; }

@@ -1,20 +1,19 @@
 ---
 import { getSite, orderLink } from '../lib/site';
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import bg from '../assets/images/food/pancit-kawali.jpg';
 const site = await getSite();
 const order = orderLink(site);
-const uses = ['Hilaw na miki, sariwa, timbang na timbang', 'Isang kilo, 8 hanggang 10 na tao kapag naluto', 'Pang-handaan: kaarawan, binyag, fiesta', 'Para sa carinderia, sari-sari at reseller'];
+const uses = ['Sariwang miki, timbang na timbang', 'Isang kilo, pang-8 hanggang 10 tao kapag naluto', 'Pang-handaan: kaarawan, binyag, fiesta', 'Para sa carinderia, sari-sari store at reseller'];
 ---
 <section class="sec on-ink presyo" id="presyo" data-nav-dark aria-labelledby="presyo-title">
   <div class="bgv" aria-hidden="true">
-    <video class="vid" autoplay muted loop playsinline preload="metadata" poster="/videos/pancit-cooking-poster.jpg" data-loop-video>
-      <source src="/videos/pancit-cooking-720.mp4" type="video/mp4" media="(max-width: 900px)" />
-      <source src="/videos/pancit-cooking.mp4" type="video/mp4" />
-    </video>
+    <Image class="vid" src={bg} alt="" widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 60vw" />
   </div>
   <div class="wrap grid">
     <div class="board big" data-reveal>
-      <p class="s">Hilaw na miki</p>
+      <p class="s">Sariwang miki</p>
       <p class="p">₱69</p>
       <p class="u">per kilo</p>
     </div>
@@ -50,7 +49,4 @@ const uses = ['Hilaw na miki, sariwa, timbang na timbang', 'Isang kilo, 8 hangga
   }
 </style>
 
-<script>
-  import { loopVideos } from '../lib/loop-video';
-  loopVideos();
-</script>
+

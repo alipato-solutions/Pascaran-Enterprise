@@ -14,14 +14,14 @@ Families, office workers, carinderia and sari-sari store owners, party hosts and
 
 ## Product Purpose
 
-Pascaran Enterprise sells one thing: **raw (hilaw) miki noodles** for Pancit Cabagan (Miki Cabagan), at P69 per kilo, from Novaliches, Quezon City. They do not sell cooked pancit (confirmed by the owner 2026-12-12). The page's job is to make people want fresh miki and send them to the owner to order, through an order form that writes the order message for them.
+Pascaran Enterprise sells one thing: **fresh (sariwa) miki noodles**, uncooked, for Pancit Cabagan (Miki Cabagan), at P69 per kilo, from Novaliches, Quezon City. They do not sell cooked pancit (confirmed by the owner 2026-12-12). The page's job is to make people want fresh miki and send them to the owner to order, through an order form that writes the order message for them.
 
 - **Primary action:** "Order on Facebook" (Messenger / Facebook page of the owner). The owner wants every order and inquiry to go there. **The Facebook URL was not given yet**, so until it arrives the button falls back to the real phone number (call or text 09172002888). One constant in the data file switches every order button to Facebook.
 - **Secondary:** Call or text 09172002888; get directions (Google Maps search of the address).
 
 ## Positioning
 
-A home kitchen business, owner-run by Jorge Pascaran, selling the real noodle of Cabagan, Isabela, to Metro Manila, sold by the kilo at a price that is easy to say yes to. The feeling: "lutong bahay", like ordering from a kababayan or a tita down the street, not a restaurant chain.
+A home business (the owner asked on 2026-12-15 that his name not appear on the page), selling the real noodle of Cabagan, Isabela, to Metro Manila, sold by the kilo at a price that is easy to say yes to. The feeling: "lutong bahay", like ordering from a kababayan or a tita down the street, not a restaurant chain.
 
 ## Capabilities and Constraints
 
@@ -31,10 +31,10 @@ A home kitchen business, owner-run by Jorge Pascaran, selling the real noodle of
 
 ## Brand Commitments
 
-- Name: "Pascaran Enterprise". Owner: "Jorge Pascaran". Product name: "Pancit Cabagan" / "Miki Cabagan".
+- Name: "Pascaran Enterprise". Owner: "Jorge Pascaran" (private: never shown on the page, client request 2026-12-15). Product name: "Pancit Cabagan" / "Miki Cabagan".
 - No tagline given. No logo given: the header uses the name set in type only (no drawn logo, nothing that pretends to be a logo).
 - Palette: none given. Take it from the food and the Filipino home: soy-brown, egg-yolk miki yellow, lechon-kawali/chicharon amber, calamansi green, banana-leaf green, capiz-shell cream, red from the Philippine banig and parol.
-- Voice: warm, homey, Taglish in small doses ("Lutong bahay", "Order na!", "Para sa handaan"). Headlines short.
+- Voice: warm, homey, **plain Tagalog** (client, 2026-12-15: Taglish read as AI). Use "masisingo" (Ibanag/Cabagan for "delicious") instead of masarap. Never "hilaw": say "sariwa". The miki is milk-colored and thin, not yellow and thick. Headlines short.
 
 ## Evidence on Hand
 
@@ -48,3 +48,7 @@ A home kitchen business, owner-run by Jorge Pascaran, selling the real noodle of
 2. Make it feel like home: warm materials, family voice, the taste of Isabela.
 3. One product, shown proudly: the price is big and clear.
 4. Never invent proof: reviews and stats are sample content until the client gives real ones.
+
+## Client revisions
+
+- 2026-12-15: name removed, Tagalog copy, "masisingo", no "hilaw", milk-colored thin miki, made by machine (50 kg in 15 minutes), customer books Lalamove, how-to-cook section, 3 cards (araw-araw, handaan, negosyo). Details in HANDOFF-NOTES.md.

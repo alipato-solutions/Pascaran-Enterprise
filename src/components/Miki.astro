@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import content from '../data/content.json';
-import miki from '../assets/images/food/fresh-miki.jpg';
+import miki from '../assets/images/food/miki-nests-tray.jpg';
 ---
 <section class="sec on-cream" id="miki" aria-labelledby="miki-title">
   <div class="wrap grid">
     <div class="text">
-      <p class="script" data-reveal>Hilaw na miki, para sa lutong bahay</p>
+      <p class="script" data-reveal>Sariwang miki, para sa lutong bahay</p>
       <h2 class="h2" id="miki-title" data-split>Ito ang miki ng Cabagan</h2>
-      <p class="lead" data-reveal>In Cabagan, Isabela, pancit starts with the right miki. Jorge Pascaran grew up on it, and now makes the same fresh, raw miki for Metro Manila, sold by the kilo from his home in Nagkaisang Nayon. You bring the broth, the toyo and the lechon kawali.</p>
+      <p class="lead" data-reveal>Sa Cabagan, Isabela, nagsisimula ang masisingong pancit sa tamang miki. Ganoon ding miki ang ginagawa namin dito sa Nagkaisang Nayon, Novaliches, para sa Metro Manila, at binebenta kada kilo. Kayo na ang bahala sa sabaw, toyo at lechon kawali.</p>
       <ul class="traits">
         {content.traits.map((t) => (
           <li data-reveal><span class="tick"><Icon name="check" strokeWidth={3} /></span><div><h3>{t.title}</h3><p>{t.text}</p></div></li>
@@ -17,7 +17,7 @@ import miki from '../assets/images/food/fresh-miki.jpg';
       </ul>
     </div>
     <figure class="pic" data-reveal>
-      <div class="frame"><Image src={miki} alt="Fresh raw egg miki noodles, close up" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 45vw" /></div>
+      <div class="frame"><Image src={miki} alt="Sariwang miki na kulay gatas, nakahanay sa tray" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 45vw" /></div>
       <span class="tag sticker">Sariwa araw-araw</span>
     </figure>
   </div>

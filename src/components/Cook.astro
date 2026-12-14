@@ -1,0 +1,50 @@
+---
+// How to cook: the owner's 15-second cooking clip next to four short steps.
+import content from '../data/content.json';
+---
+<section class="sec on-cream cook" id="iluto" aria-labelledby="cook-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="script" data-reveal>Masisingo sa sariling kusina</p>
+      <h2 class="h2" id="cook-title" data-split>Paano iluto ang Pancit Cabagan</h2>
+    </div>
+    <div class="grid">
+      <figure class="clip" data-reveal>
+        <video class="vid" autoplay muted loop playsinline preload="metadata" poster="/videos/pancit-cooking-poster.jpg" aria-label="Video ng pagluluto ng Pancit Cabagan sa kawali" data-loop-video>
+          <source src="/videos/pancit-cooking-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+          <source src="/videos/pancit-cooking.mp4" type="video/mp4" />
+        </video>
+        <figcaption class="tag sticker">15 segundo lang</figcaption>
+      </figure>
+      <ol class="steps">
+        {content.cook.map((c, i) => (
+          <li data-reveal><b>{String(i + 1).padStart(2, '0')}</b><div><h3>{c.title}</h3><p>{c.text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { loopVideos } from '../lib/loop-video';
+  loopVideos();
+</script>
+
+<style>
+  .cook { padding-top: 0; }
+  .head { padding-top: clamp(56px, 7vw, 96px); border-top: 3px solid var(--ink); margin-bottom: 44px; }
+  .h2 { margin-top: 8px; max-width: 16ch; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .clip { position: relative; margin: 0; }
+  .vid { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-media); box-shadow: 0 30px 60px rgb(74 42 23 / .25); background: var(--ink); }
+  .tag { position: absolute; left: -12px; bottom: 26px; background: var(--leaf); color: var(--cream); font: 400 24px/1 var(--script); padding: 12px 18px 14px; rotate: -4deg; box-shadow: 0 10px 22px rgb(0 0 0 / .2); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; border-top: 3px solid var(--ink); }
+  .steps li { display: flex; gap: 18px; align-items: baseline; padding: 20px 0; border-bottom: 2px dashed rgb(29 20 16 / .25); }
+  .steps b { flex: none; font: 400 30px/1 var(--display); color: var(--maroon); }
+  h3 { font: 800 19px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 4px; }
+  .steps p { color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .tag { left: 10px; }
+  }
+</style>

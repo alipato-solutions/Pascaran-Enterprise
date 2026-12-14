@@ -11,19 +11,19 @@ const phone = site.phone.replace(/[^+\d]/g, '');
     <div class="side">
       <p class="script" data-reveal>Madali lang umorder</p>
       <h2 class="h2" id="form-title" data-split>Order form</h2>
-      <p class="lead" data-reveal>Fill this in and tap send. {fb ? 'We copy your order and open our Facebook page, so you just paste it and hit send.' : 'Your phone opens a text message to us with your order already written. Just hit send.'}</p>
+      <p class="lead" data-reveal>Punan ito at pindutin ang ipadala. {fb ? 'Kokopyahin namin ang order mo at bubuksan ang Facebook page namin. I-paste lang at i-send.' : 'Magbubukas ang text message sa phone mo, nakasulat na ang order mo. I-send mo na lang.'}</p>
 
       <div class="sample" data-reveal>
         <p class="tag">Halimbawa ng order</p>
         <dl>
           {content.sampleOrder.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        <p class="tot">Total: 3 kilos × ₱69 = <b>₱207</b></p>
+        <p class="tot">Kabuuan: 3 kilo × ₱69 = <b>₱207</b></p>
       </div>
     </div>
 
     <form class="card" data-order-form data-phone={phone} data-fb={fb} data-reveal novalidate>
-      <p class="need">Kailangan namin: <b>pangalan, contact number, ilang kilo</b> at kung <b>pick-up o delivery</b>.</p>
+      <p class="need">Kailangan namin: <b>pangalan, contact number, ilang kilo</b> at kung <b>kukunin mo o ipapa-Lalamove</b>.</p>
       <div class="two">
         <label><span class="lt">Pangalan <i>*</i></span><input name="name" autocomplete="name" required /></label>
         <label><span class="lt">Contact number <i>*</i></span><input name="contact" type="tel" inputmode="tel" autocomplete="tel" required /></label>
@@ -39,19 +39,19 @@ const phone = site.phone.replace(/[^+\d]/g, '');
         <label><span class="lt">Kailan kailangan</span><input name="when" type="date" /></label>
       </div>
       <fieldset>
-        <legend>Pick-up o delivery <i>*</i></legend>
-        <label class="pill"><input type="radio" name="mode" value="Pick-up" checked /><span>Pick-up sa Nagkaisang Nayon</span></label>
-        <label class="pill"><input type="radio" name="mode" value="Delivery" /><span>Delivery (QC area)</span></label>
+        <legend>Kukunin o Lalamove <i>*</i></legend>
+        <label class="pill"><input type="radio" name="mode" value="Kukunin" checked /><span>Kukunin sa Nagkaisang Nayon</span></label>
+        <label class="pill"><input type="radio" name="mode" value="Lalamove" /><span>Lalamove (ako ang magbu-book)</span></label>
       </fieldset>
-      <label class="addr" data-addr hidden><span class="lt">Delivery address <i>*</i></span><input name="address" autocomplete="street-address" /></label>
+      <p class="hint" data-addr hidden>Ikaw ang mag-book ng Lalamove para ma-monitor mo ang rider. Handa na agad ang order mo pagdating niya.</p>
       <label><span class="lt">Notes</span><textarea name="notes" rows="2"></textarea></label>
-      <div class="total" aria-live="polite">Total: <b data-total>₱69</b> <small data-kilo-line>1 kilo × ₱69</small></div>
+      <div class="total" aria-live="polite">Kabuuan: <b data-total>₱69</b> <small data-kilo-line>1 kilo × ₱69</small></div>
       <p class="err" data-err role="alert" hidden></p>
       <div class="actions">
         <button type="submit" class="btn btn-primary btn-sweep"><Icon name={fb ? 'messenger' : 'sms'} />{fb ? 'Ipadala sa Facebook' : 'Ipadala bilang text'}<Icon name="arrow" /></button>
         <button type="button" class="btn btn-ghost" data-copy>Kopyahin ang order</button>
       </div>
-      <p class="fine">Walang bayad online. We confirm your order and total by message.</p>
+      <p class="fine">Walang bayad online. Kukumpirmahin namin ang order at kabuuan sa message.</p>
     </form>
   </div>
 </section>
@@ -66,16 +66,15 @@ const phone = site.phone.replace(/[^+\d]/g, '');
     const err = form.querySelector<HTMLElement>('[data-err]')!;
     const copyBtn = form.querySelector<HTMLButtonElement>('[data-copy]')!;
     const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
-    const mode = () => (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value || 'Pick-up');
+    const mode = () => (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value || 'Kukunin');
     const qty = () => Math.max(1, Math.floor(Number(kilos.value) || 1));
     const empty = () => !kilos.value.trim() || Number(kilos.value) < 1;
     const update = () => {
-      addr.hidden = mode() !== 'Delivery';
+      addr.hidden = mode() !== 'Lalamove';
       if (empty()) { total.textContent = '₱0'; line.textContent = 'Ilang kilo?'; return; }
       const q = qty();
       total.textContent = `₱${(q * PRICE).toLocaleString('en-US')}`;
-      line.textContent = `${q} ${q === 1 ? 'kilo' : 'kilos'} × ₱${PRICE}`;
-      addr.hidden = mode() !== 'Delivery';
+      line.textContent = `${q} kilo × ₱${PRICE}`;
     };
     form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
       kilos.value = String(Math.max(1, (empty() ? 0 : qty()) + Number(b.dataset.step))); update();
@@ -88,13 +87,12 @@ const phone = site.phone.replace(/[^+\d]/g, '');
     const message = () => {
       const q = qty();
       const lines = [
-        'Hi Pascaran Enterprise! Order po ng hilaw na miki:',
+        'Hi Pascaran Enterprise! Order po ng sariwang miki:',
         `Pangalan: ${val('name')}`,
         `Contact: ${val('contact')}`,
         `Ilang kilo: ${q} (₱${(q * PRICE).toLocaleString('en-US')})`,
-        `Pick-up o delivery: ${mode()}`,
+        `Kukunin o Lalamove: ${mode() === 'Lalamove' ? 'Lalamove (ako ang magbu-book)' : 'Kukunin'}`,
       ];
-      if (mode() === 'Delivery') lines.push(`Address: ${val('address')}`);
       if (val('when')) lines.push(`Kailan: ${val('when')}`);
       if (val('notes')) lines.push(`Notes: ${val('notes')}`);
       return lines.join('\n');
@@ -105,7 +103,6 @@ const phone = site.phone.replace(/[^+\d]/g, '');
       if (!val('contact')) missing.push('contact number');
       if (empty()) missing.push('ilang kilo');
       else kilos.value = String(qty());
-      if (mode() === 'Delivery' && !val('address')) missing.push('delivery address');
       err.hidden = !missing.length;
       err.textContent = missing.length ? `Pakilagay ang ${missing.join(', ')}.` : '';
       return !missing.length;
@@ -166,7 +163,8 @@ const phone = site.phone.replace(/[^+\d]/g, '');
   .pill:hover span { background: var(--cream-2); }
   .pill input:checked + span { background: var(--ink); color: var(--mustard); }
   .pill input:focus-visible + span { outline: 3px solid var(--maroon); outline-offset: 2px; }
-  .addr[hidden] { display: none; }
+  .hint { background: var(--cream-2); padding: 12px 14px; border-radius: 6px; font-size: 15px; font-weight: 600; }
+  .hint[hidden] { display: none; }
   .total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 3px solid var(--ink); font: 800 16px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; }
   .total b { font: 400 40px/1 var(--display); color: var(--maroon); }
   .total small { font: 600 15px/1 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink-soft); }

@@ -1,6 +1,6 @@
 # Photo credits
 
-All stand-in photos are free Unsplash photos (Unsplash License). No client photos were supplied.
+Stand-in photos are free Unsplash photos (Unsplash License). Some stills are frames from the owner's own videos (see the second table).
 
 | File | Unsplash page | Photographer |
 |---|---|---|
@@ -14,3 +14,17 @@ All stand-in photos are free Unsplash photos (Unsplash License). No client photo
 | food/miki-making.jpg | https://unsplash.com/photos/4nXkhLCrkLo | Jorge Zapata |
 | food/flour-egg.jpg | https://unsplash.com/photos/0asIIFLddOs | Elle Hughes |
 | food/miki-dough.jpg | https://unsplash.com/photos/i4hIsYjvLc0 | Teagan Ferraby |
+
+## Frames from the owner's videos (revision 1, 2026-12-15)
+
+The owner sent these AI-generated videos himself and said AI is fine as long as it comes from his video. Frames were taken with ffmpeg.
+
+| File | Source video (`src/assets/videos/`) | Time |
+|---|---|---|
+| food/machine-sheet.jpg | Generated Video December 12, 2026 - 3_02PM.mp4 | 7s |
+| food/machine-cutter.jpg | Generated Video December 12, 2026 - 3_02PM.mp4 | 10s |
+| food/miki-tray-pack.jpg | Generated Video December 12, 2026 - 3_02PM.mp4 | 12.5s |
+| food/miki-nests-tray.jpg | Generated Video December 12, 2026 - 3_02PM.mp4 | 14s |
+| food/pancit-kawali.jpg | Generated Video December 12, 2026 - 3_02PM-2.mp4 | 14.5s |
+| food/pancit-araw-araw.jpg | Generated Video December 12, 2026 - 3_02PM-3.mp4 | 5s |
+| food/pancit-handaan.jpg | Generated Video December 12, 2026 - 3_02PM-3.mp4 | 14s |

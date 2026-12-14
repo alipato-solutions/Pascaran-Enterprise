@@ -9,11 +9,11 @@ const order = orderLink(site);
     <div>
       <p class="script" data-reveal>Dito lang kami sa Novaliches</p>
       <h2 class="h2" id="find-title" data-split>Hanapin kami</h2>
-      <p class="lead" data-reveal>Order ahead, then pick up your raw miki fresh from Jorge's place. Open for orders Monday to Saturday, 8:00 AM to 6:00 PM.</p>
+      <p class="lead" data-reveal>Umorder muna, tapos kunin ang sariwang miki dito sa amin, o i-book ang Lalamove mo. Bukas para sa order Lunes hanggang Sabado, 8:00 AM hanggang 6:00 PM.</p>
       <ul class="rows" data-reveal>
         <li><a class="row row-shift" href={mapsHref(site)} target="_blank" rel="noopener"><Icon name="pin" /><span><small>Address</small>{site.address}</span><Icon name="arrow" class="arrow" /></a></li>
-        <li><a class="row row-shift" href={telHref(site)}><Icon name="phone" /><span><small>Call</small>{site.phone}</span><Icon name="arrow" class="arrow" /></a></li>
-        <li><a class="row row-shift" href={smsHref(site)}><Icon name="sms" /><span><small>Text</small>{site.phone}</span><Icon name="arrow" class="arrow" /></a></li>
+        <li><a class="row row-shift" href={telHref(site)}><Icon name="phone" /><span><small>Tumawag</small>{site.phone}</span><Icon name="arrow" class="arrow" /></a></li>
+        <li><a class="row row-shift" href={smsHref(site)}><Icon name="sms" /><span><small>Mag-text</small>{site.phone}</span><Icon name="arrow" class="arrow" /></a></li>
       </ul>
     </div>
     <div class="sign" data-reveal>
@@ -22,7 +22,7 @@ const order = orderLink(site);
       <p class="addr">18 Reynaldo Street<br>Nagkaisang Nayon</p>
       <div class="ctas">
         <a class="btn btn-primary btn-sweep" href={order.href} {...(order.external ? { target: '_blank', rel: 'noopener' } : {})}><Icon name={order.icon} />{order.label}</a>
-        <a class="btn btn-ghost" href={mapsHref(site)} target="_blank" rel="noopener"><Icon name="pin" />Directions</a>
+        <a class="btn btn-ghost" href={mapsHref(site)} target="_blank" rel="noopener"><Icon name="pin" />Paano pumunta</a>
       </div>
     </div>
   </div>

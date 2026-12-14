@@ -2,15 +2,15 @@
   "traits": [
     {
       "title": "Sariwa, hindi bilasa",
-      "text": "Raw miki made in small batches, so every kilo you get is soft, springy and fresh."
+      "text": "Ginagawa namin araw-araw, kaya malambot at sariwa ang bawat kilong makukuha mo."
     },
     {
-      "title": "Dilaw at makapal",
-      "text": "Thick, egg-yellow noodles with the bite you need for real Pancit Cabagan."
+      "title": "Kulay gatas at manipis",
+      "text": "Ganito talaga ang miki ng Cabagan: maputi-puti at manipis, kaya madaling sumipsip ng sabaw."
     },
     {
       "title": "Handa nang lutuin",
-      "text": "No soaking, no fuss. Straight into your kawali with broth and toyo."
+      "text": "Hindi na kailangang ibabad. Diretso na sa kawali kasama ang sabaw at toyo."
     }
   ],
   "facts": [
@@ -18,21 +18,21 @@
       "value": "69",
       "prefix": "₱",
       "suffix": "",
-      "label": "per kilo, hilaw na miki",
+      "label": "kada kilo ng sariwang miki",
       "count": false
     },
     {
-      "value": "1",
+      "value": "50",
       "prefix": "",
-      "suffix": "",
-      "label": "produkto lang: sariwang miki, kaya tutok sa kalidad",
+      "suffix": " kg",
+      "label": "ng sariwang miki sa loob ng 15 minuto, gamit ang aming makina",
       "count": false
     },
     {
       "value": "Cabagan",
       "prefix": "",
       "suffix": "",
-      "label": "Isabela, kung saan galing ang miki",
+      "label": "Isabela, doon nagmula ang miki",
       "count": false
     }
   ],
@@ -40,114 +40,126 @@
     {
       "n": "1",
       "title": "Punan ang order form",
-      "text": "Tell us your name, how many kilos, and if it's for pick-up or delivery. The form writes the message for you.",
-      "img": "miki-tray",
-      "alt": "A tray of fresh yellow noodles"
+      "text": "Ilagay ang pangalan mo, ilang kilo, at kung kukunin mo o ipapa-Lalamove. Kami na ang bahala sa mensahe.",
+      "img": "miki-nests-bin",
+      "alt": "Sariwang miki na nakabalot sa tray"
     },
     {
       "n": "2",
-      "title": "Ihahanda namin",
-      "text": "We weigh and pack your raw miki fresh on the day you need it, never the night before.",
-      "img": "miki-nests-bin",
-      "alt": "Fresh raw noodle nests packed in a steel tray"
+      "title": "Ihahanda namin agad",
+      "text": "Titimbangin at ibabalot namin ang miki mo. Pagdating ng order, handa na ito agad.",
+      "img": "miki-tray-pack",
+      "alt": "Bagong gawang miki na nakahanay sa tray"
     },
     {
       "n": "3",
-      "title": "Kunin o ipa-deliver",
-      "text": "Pick up at Nagkaisang Nayon, Novaliches, or ask us about delivery around Quezon City.",
+      "title": "Kunin o i-book sa Lalamove",
+      "text": "Kunin sa Nagkaisang Nayon, Novaliches. Kung ipapa-deliver, ikaw ang mag-book ng Lalamove para ma-monitor mo ang rider. Naghihintay na lang ang order mo.",
       "img": "fresh-miki",
-      "alt": "Fresh raw egg miki noodles, close up"
+      "alt": "Sariwang miki, malapitan"
     }
   ],
   "occasions": [
     {
+      "tag": "Pang-araw-araw",
+      "title": "Pancit sa hapag ng pamilya, kahit ordinaryong araw",
+      "img": "pancit-araw-araw",
+      "alt": "Pancit Cabagan na may itlog at lechon kawali, sinasandok ng tinidor"
+    },
+    {
       "tag": "Pang-handaan",
-      "title": "Magluluto para sa fiesta at kaarawan",
-      "img": "boodle-banana-leaf",
-      "alt": "Friends sharing a boodle feast on banana leaves"
-    },
-    {
-      "tag": "Pang-pamilya",
-      "title": "Lutong bahay na Pancit Cabagan",
-      "img": "family-home-table",
-      "alt": "A family sharing a meal around the table at home"
-    },
-    {
-      "tag": "Pang-kaarawan",
-      "title": "Pancit para sa mahabang buhay",
-      "img": "kids-party",
-      "alt": "Children gathering around the food at a birthday party"
+      "title": "Kaarawan, fiesta at salu-salo",
+      "img": "pancit-handaan",
+      "alt": "Isang kawali ng Pancit Cabagan na may lechon kawali, itlog at sibuyas na mura"
     },
     {
       "tag": "Pang-negosyo",
-      "title": "Carinderia, sari-sari at reseller",
+      "title": "Carinderia, sari-sari store at reseller",
       "img": "miki-nests-rows",
-      "alt": "Rows of fresh raw miki nests ready for a carinderia order"
+      "alt": "Hanay ng sariwang miki para sa order ng carinderia"
     }
   ],
   "reviews": [
     {
-      "quote": "Sariwa talaga ang miki, hindi madurog pag niluto. Parang yung nabibili namin sa Isabela.",
+      "quote": "Sariwa talaga ang miki, hindi nadudurog kapag niluto. Kapareho ng nabibili namin sa Isabela.",
       "name": "Marites D.",
       "role": "Novaliches, QC"
     },
     {
-      "quote": "Five kilos every week for my carinderia. Consistent ang kapal at laging on time.",
+      "quote": "Limang kilo kada linggo para sa carinderia ko. Pare-pareho ang kalidad at laging handa sa oras.",
       "name": "Ramon V.",
       "role": "Fairview, QC"
     },
     {
-      "quote": "Ang dali umorder, nag-text lang ako ng ilang kilo. Sulit sa ₱69 per kilo.",
+      "quote": "Ang dali umorder, nag-text lang ako kung ilang kilo. Sulit ang ₱69 kada kilo.",
       "name": "Joy A.",
       "role": "Caloocan"
     }
   ],
   "faq": [
     {
-      "q": "Hilaw o luto po ba ang miki?",
-      "a": "Hilaw (raw) po. We sell fresh miki noodles by the kilo, ready for you to cook your own Pancit Cabagan."
+      "q": "Luto na po ba ang miki?",
+      "a": "Hindi po. Sariwang miki ang binebenta namin, kada kilo, para kayo na ang magluto ng sarili ninyong Pancit Cabagan."
     },
     {
-      "q": "Gaano katagal bago masira ang hilaw na miki?",
-      "a": "Keep it in the refrigerator and cook within 3 days. For longer, store it in the freezer and thaw before cooking."
+      "q": "Gaano katagal bago masira ang sariwang miki?",
+      "a": "Ilagay sa ref at lutuin sa loob ng 3 araw. Kung mas matagal, ilagay sa freezer at palambutin muna bago lutuin."
     },
     {
       "q": "Ilang tao ang kasya sa isang kilo?",
-      "a": "One kilo of raw miki cooks into enough Pancit Cabagan for about 8 to 10 people."
+      "a": "Ang isang kilo ng miki ay sapat para sa mga 8 hanggang 10 tao kapag naluto na."
     },
     {
       "q": "May minimum order po ba?",
-      "a": "Ang minimum ay 1 kilo. For 10 kilos or more, please order at least a day ahead."
+      "a": "Isang kilo ang minimum. Kung 10 kilo pataas, pakiusap na umorder isang araw bago."
     },
     {
-      "q": "May delivery po ba?",
-      "a": "Pick-up is at Nagkaisang Nayon, Novaliches. For delivery around Quezon City, tell us in the form and we'll arrange a rider."
+      "q": "Paano po ang delivery?",
+      "a": "Kayo po ang magbu-book ng Lalamove para ma-monitor ninyo ang rider. Pagka-order ninyo, handa na agad ang miki at hinihintay na lang ang susundo. Pwede rin kunin sa Nagkaisang Nayon, Novaliches."
     },
     {
       "q": "Pwede po ba pang-negosyo o reseller?",
-      "a": "Yes. Carinderias, sari-sari stores and resellers are welcome. Ask us about a regular weekly order."
+      "a": "Opo. Welcome ang mga carinderia, sari-sari store at reseller. Kaya ng makina namin ang 50 kilo sa loob ng 15 minuto, kaya kayang-kaya ang malalaking order. Magtanong lang tungkol sa lingguhang order."
     }
   ],
   "making": [
     {
       "img": "flour-egg",
-      "alt": "Flour and a fresh egg on a wooden board",
+      "alt": "Harina at itlog sa mesa",
       "title": "Harina at itlog"
     },
     {
       "img": "miki-dough",
-      "alt": "Hands kneading a yellow noodle dough",
+      "alt": "Mga kamay na nagmamasa ng masa",
       "title": "Masa, minamasa"
     },
     {
-      "img": "miki-making",
-      "alt": "Hands pulling fresh noodles from a noodle cutter",
-      "title": "Hinihiwa nang manipis"
+      "img": "machine-sheet",
+      "alt": "Ipinapasok ang masa sa makina ng miki",
+      "title": "Dinadaan sa makina"
     },
     {
-      "img": "miki-tray",
-      "alt": "A tray of fresh yellow noodles ready to pack",
-      "title": "Binabalot, sariwa"
+      "img": "machine-cutter",
+      "alt": "Sariwang miki na lumalabas sa makina",
+      "title": "Sariwang miki, tuloy-tuloy"
+    }
+  ],
+  "cook": [
+    {
+      "title": "Igisa",
+      "text": "Igisa ang bawang at sibuyas. Isama ang karne at gulay na gusto mo."
+    },
+    {
+      "title": "Ilagay ang miki",
+      "text": "Ihulog ang sariwang miki diretso sa kawali. Hindi na kailangang ibabad."
+    },
+    {
+      "title": "Sabaw at toyo",
+      "text": "Buhusan ng sabaw at toyo. Haluin hanggang masipsip ng miki ang sabaw."
+    },
+    {
+      "title": "Ihain",
+      "text": "Lagyan ng lechon kawali, nilagang itlog at sibuyas na mura. Masisingo na!"
     }
   ],
   "sampleOrder": [
@@ -161,15 +173,11 @@
     ],
     [
       "Ilang kilo",
-      "3 kilos"
+      "3 kilo"
     ],
     [
-      "Pick-up o delivery",
-      "Delivery"
-    ],
-    [
-      "Address",
-      "Blk 4 Lot 12, Sampaguita St., Novaliches, QC"
+      "Kuha o Lalamove",
+      "Lalamove (ako ang magbu-book)"
     ],
     [
       "Kailan kailangan",
