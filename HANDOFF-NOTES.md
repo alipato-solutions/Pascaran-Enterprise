@@ -6,10 +6,10 @@ Preview: http://localhost:4321
 QA result: rechecked after the raw-miki change; last form fix verified by hand (details in QA-REPORT.md)
 
 ## First: before showing the client
-- **No Facebook link yet.** The owner wants every order and inquiry to go to his Facebook page or profile, but no URL was given. Right now every "Order" button calls 09172002888 ("Tumawag para umorder"). To switch: put his Facebook page or `m.me/...` Messenger link in `src/data/site.json` (`"facebook"` or `"messenger"`). Every Order button then says "Order na sa Facebook" and opens Facebook.
+- **Facebook / Messenger connected:** Facebook page (`https://www.facebook.com/share/1NmpXFzDMo/?mibextid=wwXIfr`, Mikicabagan page ID `61597605300342`) and Messenger (`https://m.me/61597605300342`) are now set in `src/data/site.json`. Every Order button opens Messenger, and the order form redirects to `https://m.me/61597605300342?text=...` with the order pre-filled (and copied to the clipboard as a backup).
 - **Address spelling:** the client wrote "Novalches". The page shows "Novaliches" (the correct spelling of the district). Confirm.
 - **Raw miki only:** confirmed by the owner 2026-12-12. The page sells raw miki per kilo, not cooked pancit.
-- **Order form:** it doesn't send anything to a server. It writes the order as a text to 09172002888 (or, once the Facebook link is set, copies the order and opens Facebook so the customer pastes it).
+- **Order form:** it doesn't send anything to a server. It copies the formatted order to the clipboard as a backup and redirects to `https://m.me/61597605300342?text=...` with the form details pre-filled in Messenger so the customer just taps Send.
 
 ## Revision 1 (2026-12-15): client feedback from Messenger
 

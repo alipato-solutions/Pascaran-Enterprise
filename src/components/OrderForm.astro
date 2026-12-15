@@ -4,6 +4,7 @@ import { getSite } from '../lib/site';
 import Icon from './Icon.astro';
 const site = await getSite();
 const fb = site.messenger || site.facebook;
+const isMessenger = /(^|\.)m\.me$/i.test((() => { try { return new URL(fb).hostname; } catch { return ''; } })());
 const phone = site.phone.replace(/[^+\d]/g, '');
 ---
 <section class="sec on-ink" id="order-form" data-nav-dark aria-labelledby="form-title">
@@ -11,7 +12,7 @@ const phone = site.phone.replace(/[^+\d]/g, '');
     <div class="side">
       <p class="script" data-reveal>Madali lang umorder</p>
       <h2 class="h2" id="form-title" data-split>Order form</h2>
-      <p class="lead" data-reveal>Punan ito at pindutin ang ipadala. {fb ? 'Kokopyahin namin ang order mo at bubuksan ang Facebook page namin. I-paste lang at i-send.' : 'Magbubukas ang text message sa phone mo, nakasulat na ang order mo. I-send mo na lang.'}</p>
+      <p class="lead" data-reveal>Punan ito at pindutin ang ipadala. {isMessenger ? 'Magbubukas ang Messenger namin na nakasulat na ang order mo — i-send mo na lang. (Nakopya na rin ito kung sakaling kailanganing i-paste.)' : fb ? 'Kokopyahin namin ang order mo at bubuksan ang Facebook page namin. I-paste lang at i-send.' : 'Magbubukas ang text message sa phone mo, nakasulat na ang order mo. I-send mo na lang.'}</p>
 
       <div class="sample" data-reveal>
         <p class="tag">Halimbawa ng order</p>
@@ -48,7 +49,7 @@ const phone = site.phone.replace(/[^+\d]/g, '');
       <div class="total" aria-live="polite">Kabuuan: <b data-total>₱69</b> <small data-kilo-line>1 kilo × ₱69</small></div>
       <p class="err" data-err role="alert" hidden></p>
       <div class="actions">
-        <button type="submit" class="btn btn-primary btn-sweep"><Icon name={fb ? 'messenger' : 'sms'} />{fb ? 'Ipadala sa Facebook' : 'Ipadala bilang text'}<Icon name="arrow" /></button>
+        <button type="submit" class="btn btn-primary btn-sweep"><Icon name={fb ? 'messenger' : 'sms'} />{isMessenger ? 'Ipadala sa Messenger' : fb ? 'Ipadala sa Facebook' : 'Ipadala bilang text'}<Icon name="arrow" /></button>
         <button type="button" class="btn btn-ghost" data-copy>Kopyahin ang order</button>
       </div>
       <p class="fine">Walang bayad online. Kukumpirmahin namin ang order at kabuuan sa message.</p>
@@ -108,13 +109,30 @@ const phone = site.phone.replace(/[^+\d]/g, '');
       return !missing.length;
     };
     const copy = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+    const messengerUrl = (base: string, text: string) => {
+      try {
+        const url = new URL(base);
+        if (url.hostname === 'm.me' || url.hostname.endsWith('.m.me')) {
+          const sep = url.search ? '&' : '?';
+          return `${base}${sep}text=${encodeURIComponent(text)}`;
+        }
+        return base;
+      } catch {
+        return base;
+      }
+    };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!check()) return;
       const text = message();
       const fb = form.dataset.fb;
-      if (fb) { await copy(text); window.open(fb, '_blank', 'noopener'); }
-      else window.location.href = `sms:${form.dataset.phone}?body=${encodeURIComponent(text)}`;
+      if (fb) {
+        const target = messengerUrl(fb, text);
+        await copy(text);
+        window.location.href = target;
+      } else {
+        window.location.href = `sms:${form.dataset.phone}?body=${encodeURIComponent(text)}`;
+      }
     });
     copyBtn.addEventListener('click', async () => {
       if (!check()) return;
