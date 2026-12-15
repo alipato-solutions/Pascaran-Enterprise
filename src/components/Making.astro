@@ -13,7 +13,7 @@ const pic = (n: string) => imgs[`../assets/images/food/${n}.jpg`].default;
     <ol class="row">
       {content.making.map((m, i) => (
         <li data-reveal style={`--tilt:${[-1.5, 1, -1, 1.5][i]}deg`} class="straighten">
-          <figure class="frame"><Image src={pic(m.img)} alt={m.alt} widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" loading="eager" /></figure>
+          <figure class="frame"><Image src={pic(m.img)} alt={m.alt} widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" loading="eager" style={m.pos ? `object-position:${m.pos}` : undefined} /></figure>
           <p><b>{String(i + 1).padStart(2, '0')}</b>{m.title}</p>
         </li>
       ))}
