@@ -61,8 +61,8 @@ Unsplash photos used until the client sends their own (credits: `src/assets/imag
 - Paano iluto section: looping video of the miki cooked in a wok (owner's `...3_02PM-2.mp4` → `public/videos/pancit-cooking*.mp4`). **AI-generated**: replace before launch.
 - Presyo section: still `pancit-kawali.jpg` (frame of the same video) behind the price board.
 - Ang Miki: miki-nests-tray.jpg (frame from the owner's machine video)
-- Made strip (`Making.astro`): **Replaced with real workshop photos & frames** (`making-egg.jpg`, `making-dough.jpg`, `making-rollers.jpg`, `making-cutter.jpg`) from the owner's real production batch (2026-12-15).
-- Big band (`ZoomBand.astro`): **Replaced AI video with 3-panel real workshop video triptych** (`public/videos/workshop-flour.mp4`, `workshop-rollers.mp4`, `workshop-cutter.mp4` + posters; silent, audio stripped). Desktop shows all three vertical 9:16 clips side-by-side; mobile (`<= 700px`) shows the cutter clip full-bleed in native portrait.
+- Made strip: flour-egg.jpg, miki-dough.jpg (Unsplash), machine-sheet.jpg, machine-cutter.jpg (frames of the owner's video)
+- Big band: looping video of the miki being made (egg into flour, dough through the cutter, fresh nests). From the owner's file `src/assets/videos/Generated Video December 12, 2026 - 3_02PM.mp4`, compressed to `public/videos/miki-making.mp4` (1080p) and `miki-making-720.mp4` (phones), silent, with a poster frame. **It is an AI-generated video**: replace with a real clip of the owner's miki before launch.
 - The cooked-pancit videos show what customers can make with the raw miki; the copy still says Pascaran sells raw miki only.
 - Order steps: miki-nests-bin.jpg, miki-tray-pack.jpg (owner's video), fresh-miki.jpg
 - Who buys: pancit-araw-araw.jpg, pancit-handaan.jpg (owner's video, until his 3 card videos arrive), miki-nests-rows.jpg

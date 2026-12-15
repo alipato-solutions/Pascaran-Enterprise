@@ -1,28 +1,13 @@
 ---
-// Big band: 3-panel looping triptych of real workshop clips from Pascaran Enterprise
-// (pouring flour into the stainless mixer, dough sheets rolling through the machine, fresh miki streaming from the cutter).
-// Silent, muted, no controls; under reduced motion it stays on the poster frames.
-// On narrow mobile screens, shows the featured cutter reel full-bleed in its native vertical 9:16 aspect ratio.
+// Big band: looping video of the miki being made (egg into flour, dough through the cutter, fresh nests).
+// Silent, muted, no controls; under reduced motion it stays on the poster frame.
 ---
 <section class="zb on-ink" data-nav-dark aria-label="Sariwa. Manipis. Pang-Pancit Cabagan.">
   <div class="shot" data-zoom-out>
-    <div class="reels" aria-hidden="true">
-      <div class="panel side">
-        <video class="vid" style="object-position: 50% 40%" autoplay muted loop playsinline preload="metadata" poster="/videos/workshop-flour-poster.jpg" data-loop-video>
-          <source src="/videos/workshop-flour.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="panel side">
-        <video class="vid" style="object-position: 50% 45%" autoplay muted loop playsinline preload="metadata" poster="/videos/workshop-rollers-poster.jpg" data-loop-video>
-          <source src="/videos/workshop-rollers.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="panel main">
-        <video class="vid" style="object-position: 50% 50%" autoplay muted loop playsinline preload="metadata" poster="/videos/workshop-cutter-poster.jpg" data-loop-video>
-          <source src="/videos/workshop-cutter.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </div>
+    <video class="vid" autoplay muted loop playsinline preload="metadata" poster="/videos/miki-making-poster.jpg" aria-hidden="true" data-loop-video>
+      <source src="/videos/miki-making-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+      <source src="/videos/miki-making.mp4" type="video/mp4" />
+    </video>
     <p class="cap"><span>Sariwa.</span> <span>Manipis.</span> <span class="y">Pang-Pancit</span> <span class="y">Cabagan.</span></p>
   </div>
 </section>
@@ -35,17 +20,10 @@
 <style>
   .zb { padding: 0; }
   .shot { position: relative; height: min(92svh, 860px); min-height: 460px; overflow: hidden; background: var(--ink); }
-  .reels { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--ink); }
-  .panel { position: relative; min-width: 0; height: 100%; overflow: hidden; background: var(--ink); }
   .vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(29 20 16 / .92) 0%, rgb(29 20 16 / .52) 38%, rgb(29 20 16 / 0) 70%), linear-gradient(90deg, rgb(29 20 16 / .42), transparent 55%); pointer-events: none; }
+  .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(29 20 16 / .92) 0%, rgb(29 20 16 / .55) 38%, rgb(29 20 16 / 0) 70%), linear-gradient(90deg, rgb(29 20 16 / .5), transparent 60%); }
   .cap { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(40px, 8vw, 96px); font: 400 clamp(44px, 7vw, 104px)/.95 var(--display); text-transform: uppercase; color: var(--cream); text-shadow: 0 4px 30px rgb(0 0 0 / .35); }
   .cap span { display: inline-block; }
   .y { color: var(--mustard); white-space: nowrap; }
-  @media (max-width: 700px) {
-    .shot { height: 78svh; }
-    .reels { grid-template-columns: 1fr; gap: 0; }
-    .panel.side { display: none; }
-    .cap { font-size: clamp(30px, 10vw, 44px); }
-  }
+  @media (max-width: 600px) { .shot { height: 78svh; } .cap { font-size: clamp(30px, 10vw, 44px); } }
 </style>

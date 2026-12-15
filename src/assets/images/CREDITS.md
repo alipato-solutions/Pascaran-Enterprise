@@ -28,17 +28,3 @@ The owner sent these AI-generated videos himself and said AI is fine as long as 
 | food/pancit-kawali.jpg | Generated Video December 12, 2026 - 3_02PM-2.mp4 | 14.5s |
 | food/pancit-araw-araw.jpg | Generated Video December 12, 2026 - 3_02PM-3.mp4 | 5s |
 | food/pancit-handaan.jpg | Generated Video December 12, 2026 - 3_02PM-3.mp4 | 14s |
-
-## Real workshop photos & video frames from the owner (2026-12-15)
-
-Provided directly by Pascaran Enterprise (real workshop production footage).
-
-| File | Source | Notes |
-|---|---|---|
-| food/making-egg.jpg | Owner workshop photo | Pouring beaten egg into stainless steel dough mixer |
-| food/making-dough.jpg | Owner workshop photo | Gloved staff loading freshly mixed dough into stainless hopper |
-| food/making-rollers.jpg | Owner workshop video (`workshop-rollers.mp4`, 2.0s) | Stacked pale dough sheets passing through multi-roller machine |
-| food/making-cutter.jpg | Owner workshop video (`workshop-cutter.mp4`, 0.2s) | Fresh thin milk-colored miki streaming from cutter into tub |
-| `public/videos/workshop-flour.mp4` | Owner workshop video | Pouring sack of flour into stainless dough mixer (audio stripped) |
-| `public/videos/workshop-rollers.mp4` | Owner workshop video | Folded dough sheets rolling through stainless multi-roller machine (audio stripped) |
-| `public/videos/workshop-cutter.mp4` | Owner workshop video | Fresh thin milk-colored miki streaming continuously from cutter (audio stripped) |

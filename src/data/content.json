@@ -124,28 +124,24 @@
   ],
   "making": [
     {
-      "img": "making-egg",
-      "alt": "Sariwang itlog na ibinubuhos sa stainless mixer para sa masa ng miki",
-      "title": "Harina at itlog",
-      "pos": "50% 35%"
+      "img": "flour-egg",
+      "alt": "Harina at itlog sa mesa",
+      "title": "Harina at itlog"
     },
     {
-      "img": "making-dough",
-      "alt": "Bagong masang masa ng miki na inilalagay sa makina",
-      "title": "Masa, minamasa",
-      "pos": "50% 50%"
+      "img": "miki-dough",
+      "alt": "Mga kamay na nagmamasa ng masa",
+      "title": "Masa, minamasa"
     },
     {
-      "img": "making-rollers",
-      "alt": "Mga sapin ng masa na dinadaan sa stainless roller ng makina",
-      "title": "Dinadaan sa makina",
-      "pos": "50% 45%"
+      "img": "machine-sheet",
+      "alt": "Ipinapasok ang masa sa makina ng miki",
+      "title": "Dinadaan sa makina"
     },
     {
-      "img": "making-cutter",
-      "alt": "Sariwang miki na kulay gatas at manipis, tuloy-tuloy na lumalabas sa makina",
-      "title": "Sariwang miki, tuloy-tuloy",
-      "pos": "50% 55%"
+      "img": "machine-cutter",
+      "alt": "Sariwang miki na lumalabas sa makina",
+      "title": "Sariwang miki, tuloy-tuloy"
     }
   ],
   "cook": [
