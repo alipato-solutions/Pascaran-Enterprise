@@ -28,3 +28,10 @@ The owner sent these AI-generated videos himself and said AI is fine as long as 
 | food/pancit-kawali.jpg | Generated Video December 12, 2026 - 3_02PM-2.mp4 | 14.5s |
 | food/pancit-araw-araw.jpg | Generated Video December 12, 2026 - 3_02PM-3.mp4 | 5s |
 | food/pancit-handaan.jpg | Generated Video December 12, 2026 - 3_02PM-3.mp4 | 14s |
+
+## Share image and icons
+
+| File | Source |
+|---|---|
+| public/og.jpg | food/miki-nests-tray.jpg (frame from the owner's video), cropped to 1200x630 |
+| public/icon-192.png, public/apple-touch-icon.png | Client logo (`src/assets/logo/logo.webp`), resized only |

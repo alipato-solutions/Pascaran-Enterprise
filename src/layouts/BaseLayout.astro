@@ -1,15 +1,15 @@
 ---
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
-interface Props { title?: string; description?: string }
-const { title, description } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title, description, noindex } = Astro.props;
 ---
 <!doctype html>
 <html lang="tl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <SEO title={title} description={description} />
+  <SEO title={title} description={description} noindex={noindex} />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bowlby+One&family=Yellowtail&display=swap" rel="stylesheet">

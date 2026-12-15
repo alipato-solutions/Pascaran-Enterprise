@@ -2,14 +2,17 @@
   "name": "Pascaran Enterprise",
   "tagline": "",
   "seo": {
-    "title": "Pascaran Enterprise | Sariwang miki para sa Pancit Cabagan, ₱69 kada kilo, Novaliches QC",
-    "description": "Sariwang miki para sa Pancit Cabagan, ₱69 kada kilo, mula sa Pascaran Enterprise sa Novaliches, Quezon City. Umorder sa message o tumawag sa 09172002888."
+    "title": "Miki Cabagan sa Novaliches, QC | Pascaran Enterprise",
+    "description": "Sariwang miki para sa Pancit Cabagan, ₱69 kada kilo, sa Nagkaisang Nayon, Novaliches, Quezon City. Umorder sa Messenger o tumawag sa 09172002888.",
+    "image": "/og.jpg",
+    "favicon": "/icon-192.png"
   },
   "phone": "09172002888",
   "email": "",
   "address": "18 Reynaldo Street Nagkaisang Nayon Novaliches, Quezon City",
-  "facebook": "https://www.facebook.com/share/1NmpXFzDMo/?mibextid=wwXIfr",
+  "facebook": "https://www.facebook.com/61597605300342",
   "messenger": "https://m.me/61597605300342",
   "instagram": "",
-  "whatsapp": ""
+  "whatsapp": "",
+  "launch": false
 }

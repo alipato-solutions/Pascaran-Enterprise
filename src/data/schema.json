@@ -1,0 +1,36 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Store",
+      "@id": "https://www.mikicabagan.com/#business",
+      "name": "Pascaran Enterprise",
+      "description": "Sariwang miki para sa Pancit Cabagan, ₱69 kada kilo, sa Nagkaisang Nayon, Novaliches, Quezon City.",
+      "url": "https://www.mikicabagan.com/",
+      "telephone": "+63 917 200 2888",
+      "image": "https://www.mikicabagan.com/og.jpg",
+      "logo": "https://www.mikicabagan.com/icon-192.png",
+      "priceRange": "₱69 kada kilo",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "18 Reynaldo Street Nagkaisang Nayon Novaliches",
+        "addressLocality": "Quezon City",
+        "addressRegion": "Metro Manila",
+        "addressCountry": "PH"
+      },
+      "sameAs": [
+        "https://www.facebook.com/61597605300342"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.mikicabagan.com/#website",
+      "name": "Pascaran Enterprise",
+      "alternateName": "Miki Cabagan",
+      "url": "https://www.mikicabagan.com/",
+      "publisher": {
+        "@id": "https://www.mikicabagan.com/#business"
+      }
+    }
+  ]
+}

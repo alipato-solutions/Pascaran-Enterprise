@@ -1,14 +1,36 @@
 ---
+// Head tags for search and sharing. One switch: `launch` in src/data/site.json.
+//   launch false: noindex, no canonical, no structured data.
+//   launch true: indexable, canonical, structured data from src/data/schema.json.
 import { getSite } from '../lib/site';
-interface Props { title?: string; description?: string }
+import schema from '../data/schema.json';
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean }
 const site = await getSite();
 const title = Astro.props.title || site.seo.title || site.name;
 const description = Astro.props.description || site.seo.description;
+const launch = site.launch && !Astro.props.noindex;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageSrc = Astro.props.image || site.seo.image;
+const image = imageSrc ? new URL(imageSrc, Astro.site).href : '';
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const jsonLd = launch && isHome && Object.keys(schema).length > 0
+  ? JSON.stringify(schema).replace(/</g, '\\u003c')
+  : '';
 ---
 <title>{title}</title>
 <meta name="description" content={description}>
-<!-- Proposal demo: keep it out of search engines until the client approves and launches. -->
-<meta name="robots" content="noindex, nofollow">
+{launch
+  ? <link rel="canonical" href={canonical}>
+  : <meta name="robots" content="noindex, nofollow">}
+{site.seo.favicon && <link rel="icon" href={site.seo.favicon}>}
+{site.seo.favicon && <link rel="apple-touch-icon" href="/apple-touch-icon.png">}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content={site.name}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
+{launch && <meta property="og:url" content={canonical}>}
+{image && <meta property="og:image" content={image}>}
+{image && <meta property="og:image:width" content="1200">}
+{image && <meta property="og:image:height" content="630">}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}

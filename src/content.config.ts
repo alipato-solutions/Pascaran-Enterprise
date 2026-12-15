@@ -12,7 +12,12 @@ const site = defineCollection({
   schema: z.object({
     name: z.string(),
     tagline: z.string(),
-    seo: z.object({ title: z.string(), description: z.string() }),
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+      image: z.string().default(''), // share image in public/, 1200x630
+      favicon: z.string().default(''), // browser icon in public/
+    }),
     phone: z.string(),
     email: z.string(),
     address: z.string(),
@@ -20,6 +25,8 @@ const site = defineCollection({
     messenger: z.string(),
     instagram: z.string(),
     whatsapp: z.string(),
+    // false = noindex. true = Google may list the site: canonical and structured data are printed too.
+    launch: z.boolean().default(false),
   }),
 });
 

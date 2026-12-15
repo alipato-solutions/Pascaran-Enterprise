@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSite } from '../lib/site';
+const site = await getSite();
+---
+<BaseLayout title={`Hindi makita ang page | ${site.name}`} noindex>
+  <main id="main" class="on-ink nf">
+    <div class="wrap">
+      <p class="script">Naku!</p>
+      <h1 class="h2">Hindi makita ang page</h1>
+      <p class="lead">Baka luma o mali ang link.</p>
+      <a class="btn btn-primary" href="/">Bumalik sa home page</a>
+    </div>
+  </main>
+</BaseLayout>
+<style>
+  .nf { min-height: 100vh; display: grid; align-items: center; padding: 48px 0; }
+  .nf .h2, .nf .lead { margin: 14px 0; }
+  .nf .btn { margin-top: 14px; }
+</style>
